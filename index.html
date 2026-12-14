@@ -495,25 +495,37 @@ g.gain.setValueAtTime(0,t0);g.gain.linearRampToValueAtTime(0.16,t0+0.012);g.gain
 [[1,1],[2,0.35],[3.01,0.12]].forEach(([mult,amp])=>{const o=audioCtx.createOscillator(),og=audioCtx.createGain();
 o.type="sine";o.frequency.value=freq*mult;og.gain.value=amp;o.connect(og);og.connect(g);o.start(t0);o.stop(t0+1.7);});}
 function scheduleMusic(){
+if(!musicOn||!audioCtx||audioCtx.state==="closed")return;
+try{
 while(nextNoteTime<audioCtx.currentTime+0.6){
 const [freq,beats]=MELODY[musicStep%MELODY.length];
 if(freq)bell(freq,nextNoteTime);
-nextNoteTime+=beats*BEAT;musicStep++;}}
+nextNoteTime+=beats*BEAT;musicStep++;}}catch(e){/* 无声环境调度失败不影响开关状态 */}}
 function updateMusicBtn(){const b=$("musicBtn");if(!b)return;b.setAttribute("aria-pressed",musicOn?"true":"false");
 b.innerHTML=(musicOn?"🔔 ":"🔕 ")+"<span>"+(musicOn?t().musicOn:t().musicOff)+"</span>";}
-function startMusic(){
-if(!audioCtx)audioCtx=new (window.AudioContext||window.webkitAudioContext)();
-if(audioCtx.state==="suspended")audioCtx.resume();
-musicOn=true;musicStep=0;nextNoteTime=audioCtx.currentTime+0.08;
-scheduleMusic();musicTimer=setInterval(scheduleMusic,250);
-localStorage.setItem(MUSIC_KEY,"1");updateMusicBtn();}
+function musicToastFail(){try{toast(lang==="zh"?"当前浏览器无可用音频，音乐开关已打开，换个浏览器或点任意处再试":"No audio available here; music switch is on — try another browser or tap anywhere");}catch(e){}}
+async function startMusic(){
+/* 先切状态与文案：AudioContext 创建/resume 失败（无声云浏览器等）也不能让开关看起来没反应 */
+musicOn=true;updateMusicBtn();
+try{localStorage.setItem(MUSIC_KEY,"1");}catch(e){}
+try{
+const AC=window.AudioContext||window.webkitAudioContext;
+if(!AC)throw new Error("WebAudio unsupported");
+if(!audioCtx||audioCtx.state==="closed")audioCtx=new AC(); /* 在用户手势内创建 */
+if(audioCtx.state==="suspended")await audioCtx.resume(); /* 处理 resume Promise */
+if(!musicOn)return; /* 等待期间用户已关闭 */
+musicStep=0;nextNoteTime=audioCtx.currentTime+0.08;
+scheduleMusic();clearInterval(musicTimer);musicTimer=setInterval(scheduleMusic,250);
+}catch(e){musicToastFail();}
+updateMusicBtn();}
 function stopMusic(){musicOn=false;clearInterval(musicTimer);musicTimer=null;
-localStorage.setItem(MUSIC_KEY,"0");updateMusicBtn();toast(t().musicPaused);}
-$("musicBtn").onclick=()=>{musicOn?stopMusic():startMusic();};
+try{localStorage.setItem(MUSIC_KEY,"0");}catch(e){}
+updateMusicBtn();try{toast(t().musicPaused);}catch(e){}}
+$("musicBtn").addEventListener("click",()=>{try{musicOn?stopMusic():startMusic();}catch(e){musicOn=!musicOn;updateMusicBtn();}});
 // 浏览器禁止自动播放：记忆为开时，首次任意点击后开始
-if(localStorage.getItem(MUSIC_KEY)==="1"){
+try{if(localStorage.getItem(MUSIC_KEY)==="1"){
 const kick=()=>{if(!musicOn)startMusic();document.removeEventListener("pointerdown",kick);};
-document.addEventListener("pointerdown",kick);}
+document.addEventListener("pointerdown",kick);}}catch(e){}
 updateMusicBtn();
 </script>
 </body>
