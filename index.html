@@ -340,7 +340,7 @@ const REDUCED_MOTION=window.matchMedia&&window.matchMedia("(prefers-reduced-moti
 const SCROLL_BEHAVIOR=REDUCED_MOTION?"auto":"smooth";
 function toast(s){const el=$("toast");el.textContent=s;el.classList.add("show");clearTimeout(el._h);el._h=setTimeout(()=>el.classList.remove("show"),2800);}
 function burst(x,y){if(REDUCED_MOTION)return;const icons=["✨","❄️","🎁","⭐","🎄"];for(let i=0;i<16;i++){const s=document.createElement("span");s.className="burst";s.textContent=icons[i%icons.length];s.style.left=x+"px";s.style.top=y+"px";s.style.setProperty("--dx",(Math.random()*320-160)+"px");s.style.setProperty("--dy",(Math.random()*-260-40)+"px");document.body.appendChild(s);setTimeout(()=>s.remove(),1500);}}
-function renderTpls(){const box=$("tpls");box.innerHTML="";TEMPLATES.forEach(tp=>{const d=document.createElement("div");d.className="tpl "+tp.id+(tp.id===tpl.id?" sel":"");d.textContent=tp.deco+" "+(tp.id==="custom"?t().customName:tp.name[lang]);d.setAttribute("role","button");d.tabIndex=0;d.setAttribute("aria-label",tp.name[lang]);d.setAttribute("aria-pressed",tp.id===tpl.id?"true":"false");const pick=()=>{tpl=tp;try{localStorage.setItem("xmas_tpl",tp.id);}catch(e){}renderTpls();renderCard();};d.onclick=pick;d.onkeydown=e=>{if(e.key==="Enter"||e.key===" "){e.preventDefault();pick();}};box.appendChild(d);});}
+function renderTpls(){const box=$("tpls");box.innerHTML="";TEMPLATES.forEach(tp=>{const d=document.createElement("div");d.className="tpl "+tp.id+(tp.id===tpl.id?" sel":"");d.textContent=tp.deco+" "+tp.name[lang];d.setAttribute("role","button");d.tabIndex=0;d.setAttribute("aria-label",tp.name[lang]);d.setAttribute("aria-pressed",tp.id===tpl.id?"true":"false");const pick=()=>{tpl=tp;renderTpls();renderCard();};d.onclick=pick;d.onkeydown=e=>{if(e.key==="Enter"||e.key===" "){e.preventDefault();pick();}};box.appendChild(d);});}
 function values(){const rawContact=$("contactInput").value.trim();
 return{to:$("toInput").value.trim(),msg:$("msgInput").value.trim(),from:$("fromInput").value.trim(),city:$("cityInput").value.trim(),friend:$("friendSwitch").checked,contactMasked:rawContact?maskContact(rawContact):(savedSender.contactMasked||"")};}
 function senderName(v){return v.from||t().anonymous;}
@@ -400,7 +400,8 @@ $("deco").onclick=e=>{decoClicks++;if(decoClicks>=3){decoClicks=0;toast(t().egg)
 function wrapText(ctx,text,maxW){const lines=[];text.split("\n").forEach(par=>{let line="";for(const ch of par){if(ctx.measureText(line+ch).width>maxW&&line){lines.push(line);line=ch;}else line+=ch;}lines.push(line);});return lines;}
 $("downloadBtn").onclick=async()=>{
 const v=values();
-ia.thumb;});}const msg=v.msg||(lang==="zh"?"愿你圣诞快乐，新年胜意 ✨":"Merry Christmas & Happy New Year ✨");
+let photoImg=null;
+if(currentMedia&&currentMedia.type==="image"){photoImg=await new Promise(res=>{const i=new Image();i.onload=()=>res(i);i.onerror=()=>res(null);i.src=currentMedia.thumb;});}const msg=v.msg||(lang==="zh"?"愿你圣诞快乐，新年胜意 ✨":"Merry Christmas & Happy New Year ✨");
 const W=1080,H=1350,c=document.createElement("canvas");c.width=W;c.height=H;const x=c.getContext("2d");
 const g=x.createLinearGradient(0,0,W,H);g.addColorStop(0,tpl.colors[0]);g.addColorStop(.55,tpl.colors[1]);g.addColorStop(1,tpl.colors[2]);
 x.fillStyle=g;x.fillRect(0,0,W,H);x.strokeStyle="rgba(255,255,255,.35)";x.lineWidth=4;x.strokeRect(36,36,W-72,H-72);
