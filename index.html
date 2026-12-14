@@ -197,9 +197,9 @@ input[type=file]{width:100%;min-height:44px;background:rgba(255,255,255,.08);bor
 <section class="panel ad-slot" id="adSlot" aria-label="推广 / Sponsored">
 <button class="ad-close" id="adClose" type="button" aria-label="关闭推广">×</button>
 <div class="ad-tag">SPONSORED · 推广</div>
-<h2 id="adTitle"></h2>
-<p id="adText"></p>
-<div class="ad-links" id="adLinks"></div>
+<h2 id="adTitle">🎁 团子出品 · 实用 AI 技能</h2>
+<p id="adText">中国法律信息学习技能、Muse AI 公司运营技能、Muse 赚钱实战教程——原创整理，个人授权。也可以把这张祝福卡分享给朋友，免费制作。</p>
+<div class="ad-links" id="adLinks"><a href="https://github.com/RayShaw86/china-legal-advisor" target="_blank" rel="noopener sponsored">法律信息学习技能</a><a href="https://github.com/RayShaw86/muse-ai-company-os" target="_blank" rel="noopener sponsored">Muse AI 公司运营</a><a href="https://github.com/RayShaw86/muse-money-playbook" target="_blank" rel="noopener sponsored">Muse 赚钱实战</a><a href="https://rayshaw86.github.io/christmas-wishes/" target="_blank" rel="noopener sponsored">免费做祝福卡</a></div>
 <div id="adNetworkSlot"><!-- AdSense / 其他广告代码接入位（预留，未启用） --></div>
 <details class="ad-config">
 <summary>更换推广内容（站长配置）</summary>
@@ -263,6 +263,7 @@ I18N.en.mediaVideoWall="🎬 Video wish (video stays in the sender's browser; no
 I18N.zh.musicOff="圣诞音乐";I18N.zh.musicOn="音乐播放中";I18N.zh.musicPaused="音乐已暂停";
 I18N.en.musicOff="Christmas music";I18N.en.musicOn="Music on";I18N.en.musicPaused="Music paused";
 let lang=localStorage.getItem("xmas_lang")||"zh";
+let musicOn=false; /* 提前声明：applyLang→updateMusicBtn 在音乐模块前调用，避免 TDZ 中断初始化 */
 let tpl=TEMPLATES[0];
 const $=id=>document.getElementById(id);
 const t=()=>I18N[lang];
@@ -337,7 +338,7 @@ else{const v=document.createElement("video");v.src=currentMedia.url;v.controls=t
 function renderCard(){const v=values();$("card").className="card "+tpl.id;$("deco").textContent=tpl.deco;$("cardTo").textContent=v.to?t().dear+v.to:"";$("cardMsg").textContent=v.msg||(lang==="zh"?"愿你圣诞快乐，新年胜意 ✨":"Merry Christmas & Happy New Year ✨");$("cardFrom").textContent=t().fromPrefix+senderName(v)+(v.city?" · "+v.city:"");
 $("cardContact").textContent=v.contactMasked?t().contactPrefix+v.contactMasked:"";renderCardMedia();}
 function applyLang(){document.documentElement.lang=lang==="zh"?"zh-CN":"en";document.querySelectorAll("[data-i18n]").forEach(el=>{const k=el.getAttribute("data-i18n");if(t()[k])el.textContent=t()[k];});$("toInput").placeholder=t().toPh;$("msgInput").placeholder=t().msgPh;$("fromInput").placeholder=t().fromPh;$("cityInput").placeholder=t().cityPh;$("contactInput").placeholder=t().contactPh;
-$("contactHint").textContent=savedSender.contactMasked?t().savedContact(savedSender.contactMasked):t().contactHint;$("friendSwitch").setAttribute("aria-label",t().friendSwitchLabel);$("cityFilter").setAttribute("aria-label",t().cityFilterLabel);localStorage.setItem("xmas_lang",lang);renderTpls();renderCard();renderWall();if(typeof renderCountdown==="function")renderCountdown();if(typeof updateMusicBtn==="function")updateMusicBtn();}
+$("contactHint").textContent=savedSender.contactMasked?t().savedContact(savedSender.contactMasked):t().contactHint;$("friendSwitch").setAttribute("aria-label",t().friendSwitchLabel);$("cityFilter").setAttribute("aria-label",t().cityFilterLabel);localStorage.setItem("xmas_lang",lang);renderTpls();renderCard();renderWall();if(typeof renderCountdown==="function")renderCountdown();try{if(typeof updateMusicBtn==="function")updateMusicBtn();}catch(e){}}
 $("langBtn").onclick=()=>{lang=lang==="zh"?"en":"zh";applyLang();};
 if(savedSender.from&&!$("fromInput").value)$("fromInput").value=savedSender.from;
 ["toInput","msgInput","fromInput","cityInput","contactInput"].forEach(id=>$(id).addEventListener("input",renderCard));
@@ -437,20 +438,19 @@ const KEY="xmas_aggregate_v1";let s={};try{s=JSON.parse(localStorage.getItem(KEY
 const bucket=action+"|"+tpl.id+"|"+lang;s[bucket]=(s[bucket]||0)+1;
 localStorage.setItem(KEY,JSON.stringify(s));}
 $("consentBox").addEventListener("change",e=>{if(!e.target.checked)localStorage.removeItem("xmas_aggregate_v1");});
-(function(){if(REDUCED_MOTION)return;const c=$("snow"),x=c.getContext("2d");let W,H,flakes=[];
+try{(function(){if(REDUCED_MOTION)return;const c=$("snow"),x=c.getContext("2d");let W,H,flakes=[];
 function resize(){W=c.width=innerWidth;H=c.height=innerHeight;flakes=Array.from({length:Math.min(160,W/8)},()=>({x:Math.random()*W,y:Math.random()*H,r:Math.random()*2.6+.8,s:Math.random()*.9+.35,ph:Math.random()*6.28}));}
 resize();addEventListener("resize",resize);
 (function loop(ts){x.clearRect(0,0,W,H);x.fillStyle="rgba(255,255,255,.85)";
 flakes.forEach(f=>{f.y+=f.s;f.x+=Math.sin(ts/1600+f.ph)*.35;if(f.y>H+4){f.y=-4;f.x=Math.random()*W;}x.beginPath();x.arc(f.x,f.y,f.r,0,7);x.fill();});
-requestAnimationFrame(loop);})(0);})();
+requestAnimationFrame(loop);})(0);})();}catch(e){console.warn("snow init",e);}
 function renderCountdown(){const now=new Date();let target=new Date(now.getFullYear(),11,25);const end=new Date(now.getFullYear(),11,26);
 if(now>=end)target=new Date(now.getFullYear()+1,11,25);
 const el=$("countdown");if(!el)return;
 if(now>=target&&now<end){el.textContent="🎄 "+t().cdDay;return;}
 let diff=Math.max(0,target-now);const d=Math.floor(diff/864e5);diff-=d*864e5;const h=Math.floor(diff/36e5);diff-=h*36e5;const m=Math.floor(diff/6e4);const sec=Math.floor((diff-m*6e4)/1e3);const u=t().cdUnits;
 el.textContent="🎄 "+(lang==="zh"?t().cdLabel+" "+d+u[0]+" "+h+u[1]+" "+m+u[2]+" "+sec+u[3]:d+u[0]+" "+h+u[1]+" "+m+u[2]+" "+sec+u[3]+" "+t().cdLabel);}
-setInterval(renderCountdown,1000);
-applyLang();renderCountdown();
+try{setInterval(renderCountdown,1000);applyLang();renderCountdown();}catch(e){console.warn("lang/countdown init",e);}
 // ===== 广告收入板块（可自主关闭、更换）=====
 // 默认推广自有产品；站长可在配置区更换标题/文案/链接，保存在本浏览器 localStorage。
 // 接入 AdSense 等广告网络：开通账号后把广告代码放入 #adNetworkSlot，并同步更新 privacy.html 的广告/Cookie 说明。
@@ -478,10 +478,10 @@ const cfg={title:$("adCfgTitle").value.trim()||AD_DEFAULT.title,text:$("adCfgTex
 localStorage.setItem(AD_KEY,JSON.stringify(cfg));localStorage.removeItem(AD_CLOSED_KEY);renderAd();
 toast(lang==="zh"?"推广内容已更换":"Sponsored content updated");};
 $("adCfgReset").onclick=()=>{localStorage.removeItem(AD_KEY);localStorage.removeItem(AD_CLOSED_KEY);renderAd();toast(lang==="zh"?"已恢复默认推广":"Default promotion restored");};
-renderAd();
+try{renderAd();}catch(e){console.warn("ad init",e);}
 // ===== 背景圣诞音乐：WebAudio 原创编配（Jingle Bells 旋律为公版，铃铛/八音盒合成音色，无录音版权）=====
 const MUSIC_KEY="xmas_music_on_v1";
-let audioCtx=null,musicTimer=null,musicOn=false,musicStep=0,nextNoteTime=0;
+let audioCtx=null,musicTimer=null,musicStep=0,nextNoteTime=0;
 // Jingle Bells 主旋律（公版），[音名频率, 拍数]，E5=659.25 等
 const N={C5:523.25,D5:587.33,E5:659.25,F5:698.46,G5:783.99,A5:880,B5:987.77,C6:1046.5,G4:392};
 const MELODY=[[N.E5,1],[N.E5,1],[N.E5,2],[N.E5,1],[N.E5,1],[N.E5,2],[N.E5,1],[N.G5,1],[N.C5,1.5],[N.D5,.5],[N.E5,4],
