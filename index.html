@@ -46,7 +46,11 @@ button:focus-visible,input:focus-visible,textarea:focus-visible,select:focus-vis
 .btn-ghost{background:rgba(255,255,255,.1);color:var(--ink);border:1px solid var(--line)}
 .btn-gold{background:linear-gradient(135deg,#f6d47c,#e9a93c);color:#3a2403}
 .btn-red{background:linear-gradient(135deg,#e4575f,#b92c3a);color:#fff}
-.hero{text-align:center;padding:26px 10px 8px}
+.hero{position:relative;isolation:isolate;overflow:hidden;text-align:center;padding:34px 18px 26px;border-radius:24px;border:1px solid var(--line);box-shadow:0 18px 50px rgba(0,0,0,.35)}
+.hero::before{content:"";position:absolute;inset:0;z-index:-2;background:url("santa.webp") center 36%/cover no-repeat;pointer-events:none}
+.hero::after{content:"";position:absolute;inset:0;z-index:-1;background:linear-gradient(180deg,rgba(7,20,46,.62),rgba(7,20,46,.38) 55%,rgba(7,20,46,.68));pointer-events:none}
+.hero h1,.hero p,.hero-en{text-shadow:0 3px 18px rgba(0,0,0,.75)}
+@media(max-width:640px){.hero{padding:26px 12px 20px;border-radius:18px}.hero::before{background-position:64% 34%}}
 .hero h1{font-size:clamp(30px,6vw,54px);line-height:1.15;text-shadow:0 4px 30px rgba(0,0,0,.45)}
 .hero p{color:var(--muted);margin-top:12px;font-size:clamp(14px,2.4vw,17px)}
 .hero-en{font-size:clamp(20px,4vw,32px);font-weight:800;color:var(--gold);margin-top:14px;letter-spacing:.01em}
@@ -137,10 +141,33 @@ input[type=file]{width:100%;min-height:44px;background:rgba(255,255,255,.08);bor
 .wish .media-note{font-size:12px;opacity:.92;margin-bottom:10px}
 @media(prefers-reduced-motion:reduce){html{scroll-behavior:auto}*{animation-duration:.01ms!important;animation-iteration-count:1!important;transition-duration:.01ms!important;scroll-behavior:auto!important}}
 #karaokeBar{display:none;margin:10px auto 0;max-width:760px;text-align:center;padding:10px 14px;border-radius:14px;background:rgba(0,0,0,.28);color:#fff;font-weight:700;letter-spacing:.02em}#karaokeBar small{display:block;opacity:.85;font-weight:600;margin-bottom:4px}#karaokeLine{font-size:clamp(17px,3.4vw,24px);text-shadow:0 2px 12px rgba(255,190,60,.55)}
+#santaBg{position:fixed;top:64px;left:-340px;width:min(320px,72vw);z-index:1;pointer-events:none;opacity:.92;filter:drop-shadow(0 10px 24px rgba(0,0,0,.35));animation:santaFly 42s linear infinite}
+#santaBg svg{width:100%;height:auto;display:block;animation:santaBob 3.2s ease-in-out infinite}
+@keyframes santaFly{0%{transform:translateX(0) translateY(0)}50%{transform:translateX(calc(50vw + 170px)) translateY(-18px)}100%{transform:translateX(calc(100vw + 680px)) translateY(0)}}
+@keyframes santaBob{0%,100%{transform:translateY(0) rotate(-1deg)}50%{transform:translateY(-8px) rotate(1deg)}}
+@media(max-width:640px){#santaBg{top:96px;width:210px;left:-230px;opacity:.8}}
+@media(prefers-reduced-motion:reduce){#santaBg{left:auto;right:8px;animation:none}#santaBg svg{animation:none}}
 </style>
 </head>
 <body>
 <canvas id="snow" aria-hidden="true"></canvas>
+<div id="santaBg" aria-hidden="true"><svg viewBox="0 0 360 170" xmlns="http://www.w3.org/2000/svg" role="img" aria-label="Santa Claus sleigh">
+<!-- original Santa sleigh illustration -->
+<path d="M18 128 Q90 148 176 132" fill="none" stroke="#f4c95d" stroke-width="5" stroke-linecap="round"/>
+<path d="M34 104 L150 104 L132 132 L52 132 Z" fill="#b92c3a"/><path d="M28 98 h128 a8 8 0 0 1 0 16 H28z" fill="#e4575f"/>
+<rect x="118" y="66" width="42" height="38" rx="7" fill="#2e7d5b"/><path d="M139 66v38M118 85h42" stroke="#f4c95d" stroke-width="5"/>
+<circle cx="82" cy="62" r="24" fill="#ffd9b8"/><path d="M58 58 Q82 96 106 58 Q100 104 82 108 Q64 104 58 58" fill="#fff"/>
+<path d="M56 48 Q70 14 108 24 Q124 10 132 26 Q112 34 108 48 Q82 38 56 48" fill="#d7263d"/><circle cx="132" cy="27" r="9" fill="#fff"/><rect x="54" y="44" width="58" height="12" rx="6" fill="#fff"/>
+<circle cx="74" cy="60" r="3" fill="#222"/><circle cx="92" cy="60" r="3" fill="#222"/><circle cx="83" cy="69" r="5" fill="#f2a18f"/>
+<path d="M62 86 Q82 78 104 86 L112 112 L54 112Z" fill="#d7263d"/><rect x="54" y="100" width="58" height="9" fill="#222"/><rect x="78" y="99" width="12" height="11" fill="#f4c95d"/>
+<path d="M104 88 Q128 76 140 60" fill="none" stroke="#d7263d" stroke-width="13" stroke-linecap="round"/><circle cx="142" cy="58" r="8" fill="#ffd9b8"/>
+<path d="M150 96 Q210 78 252 84" fill="none" stroke="#f4c95d" stroke-width="3" stroke-dasharray="6 7"/>
+<g><ellipse cx="286" cy="92" rx="42" ry="24" fill="#9a6238"/><circle cx="330" cy="72" r="17" fill="#b57a45"/><circle cx="344" cy="76" r="6" fill="#d7263d"/><circle cx="334" cy="68" r="3" fill="#222"/>
+<path d="M322 58 L310 34 M310 34 l-12-6 M310 34 l4-14 M336 56 L340 30 M340 30 l12-8 M340 30 l-3-15" stroke="#e8c39a" stroke-width="5" fill="none" stroke-linecap="round"/>
+<path d="M262 108 l-18 24 M292 112 l-8 26 M316 106 l18 20" stroke="#7c4a26" stroke-width="8" stroke-linecap="round"/><path d="M248 84 q-18-8-24 6 q14 10 28 2" fill="#b57a45"/></g>
+<circle cx="190" cy="42" r="3" fill="#fff"/><circle cx="226" cy="28" r="2.5" fill="#f4c95d"/><circle cx="24" cy="52" r="3" fill="#fff"/>
+</svg></div>
+
 <main class="wrap">
 <header>
 <div class="brand">🎄 <span data-i18n="brand">圣诞 · 新年祝福卡</span><small data-i18n="brandSub">网络祝福 + 轻交友 · 选模板 · 写祝福 · 互送卡片</small></div>
@@ -148,7 +175,7 @@ input[type=file]{width:100%;min-height:44px;background:rgba(255,255,255,.08);bor
 <button class="btn-ghost" id="langBtn" type="button" aria-label="切换语言 / Switch language">EN / 中文</button></span>
 </header>
 <section class="hero"><h1 data-i18n="heroTitle">把一句祝福，寄给远方的人</h1><div class="hero-en">Free Christmas Cards in Seconds<small>No sign-up · Make &amp; share instantly</small></div><p data-i18n="heroSub">全球打开即用 · 无需注册 · 一分钟生成祝福卡，还能和新朋友互换祝福</p><div class="countdown" id="countdown" role="timer" aria-live="off">🎄 …</div></section>
-<div id="karaokeBar" aria-live="polite"><small>🎵 Jingle Bells · We Wish You a Merry Christmas</small><div id="karaokeLine">Jingle bells, jingle bells…</div></div>
+<div id="karaokeBar" aria-live="polite"><small>🎵 Merry Christmas Tonight · Original English Pop</small><div id="karaokeLine">Merry Christmas tonight, let the lights shine bright!</div></div>
 <div class="grid">
 <section class="panel">
 <h2 data-i18n="step1">① 选一款模板（海报 / 明信片风）</h2>
@@ -510,7 +537,9 @@ let audioCtx=null,musicTimer=null,musicStep=0,nextNoteTime=0;
 const N={C5:523.25,D5:587.33,E5:659.25,F5:698.46,G5:783.99,A5:880,B5:987.77,C6:1046.5,G4:392};
 const JINGLE=[[N.E5,1],[N.E5,1],[N.E5,2],[N.E5,1],[N.E5,1],[N.E5,2],[N.E5,1],[N.G5,1],[N.C5,1.5],[N.D5,.5],[N.E5,4],[N.F5,1],[N.F5,1],[N.F5,1.5],[N.F5,.5],[N.F5,1],[N.E5,1],[N.E5,.5],[N.E5,.5],[N.E5,1],[N.D5,1],[N.D5,1],[N.E5,1],[N.D5,2],[N.G5,2],[N.E5,1],[N.E5,1],[N.E5,2],[N.E5,1],[N.E5,1],[N.E5,2],[N.E5,1],[N.G5,1],[N.C5,1.5],[N.D5,.5],[N.E5,4],[N.F5,1],[N.F5,1],[N.F5,1.5],[N.F5,.5],[N.F5,1],[N.E5,1],[N.E5,.5],[N.E5,.5],[N.G5,1],[N.G5,1],[N.F5,1],[N.D5,1],[N.C5,4],[0,2]];
 const WISH=[[392,1],[523.25,1],[523.25,.5],[587.33,.5],[523.25,.5],[493.88,.5],[440,1],[440,1],[587.33,1],[587.33,.5],[659.25,.5],[587.33,.5],[523.25,.5],[493.88,1],[392,1],[659.25,1],[659.25,.5],[698.46,.5],[659.25,.5],[587.33,.5],[523.25,1],[440,1],[392,.5],[392,.5],[440,1],[587.33,1],[493.88,2],[0,2]];
-const SONGS=[{title:"Jingle Bells",melody:JINGLE,lines:[[0,"Jingle bells, jingle bells, jingle all the way!"],[12,"Oh, what fun it is to ride in a one-horse open sleigh!"],[25,"Jingle bells, jingle bells, jingle all the way!"],[37,"Oh, what fun it is to ride in a one-horse open sleigh!"]]},{title:"We Wish You a Merry Christmas",melody:WISH,lines:[[0,"We wish you a Merry Christmas,"],[8,"We wish you a Merry Christmas,"],[16,"We wish you a Merry Christmas"],[24,"and a Happy New Year!"]]}];
+const POP=[[N.G5,.5],[N.E5,.5],[N.C5,1],[N.D5,.5],[N.E5,.5],[N.G5,1],[N.A5,.5],[N.G5,.5],[N.E5,1],[N.D5,1],[N.E5,.5],[N.G5,.5],[N.A5,1],[N.G5,.5],[N.E5,.5],[N.D5,2],[N.G5,.5],[N.E5,.5],[N.C5,1],[N.D5,.5],[N.E5,.5],[N.G5,1],[N.C6,.5],[N.B5,.5],[N.A5,1],[N.G5,1],[N.A5,.5],[N.G5,.5],[N.E5,1],[N.D5,.5],[N.C5,.5],[N.C5,2],[0,1]];
+const POPSONG={title:"Merry Christmas Tonight (Original)",melody:POP,pop:true,lines:[[0,"Merry Christmas tonight, let the lights shine bright!"],[8,"Hold my hand, hear the bells, everything feels right!"],[16,"Sing it loud, sing it sweet, dancing in the snow!"],[24,"Merry Christmas, my love, never let me go!"]]};
+const SONGS=[POPSONG,{title:"Jingle Bells",melody:JINGLE,lines:[[0,"Jingle bells, jingle bells, jingle all the way!"],[12,"Oh, what fun it is to ride in a one-horse open sleigh!"],[25,"Jingle bells, jingle bells, jingle all the way!"],[37,"Oh, what fun it is to ride in a one-horse open sleigh!"]]},{title:"We Wish You a Merry Christmas",melody:WISH,lines:[[0,"We wish you a Merry Christmas,"],[8,"We wish you a Merry Christmas,"],[16,"We wish you a Merry Christmas"],[24,"and a Happy New Year!"]]}];
 let songIdx=0,songStartBeat=0,totalBeats=0;
 const MELODY=JINGLE;
 const BEAT=0.42; // 秒/拍
@@ -519,16 +548,19 @@ const t0=when,g=audioCtx.createGain();g.connect(audioCtx.destination);
 g.gain.setValueAtTime(0,t0);g.gain.linearRampToValueAtTime(0.16,t0+0.012);g.gain.exponentialRampToValueAtTime(0.0001,t0+1.6);
 [[1,1],[2,0.35],[3.01,0.12]].forEach(([mult,amp])=>{const o=audioCtx.createOscillator(),og=audioCtx.createGain();
 o.type="sine";o.frequency.value=freq*mult;og.gain.value=amp;o.connect(og);og.connect(g);o.start(t0);o.stop(t0+1.7);});}
+function bass(freq,when){const g=audioCtx.createGain();g.connect(audioCtx.destination);g.gain.setValueAtTime(0.10,when);g.gain.exponentialRampToValueAtTime(0.0001,when+0.35);const o=audioCtx.createOscillator();o.type="triangle";o.frequency.value=freq;o.connect(g);o.start(when);o.stop(when+0.4);}
+function hat(when){const g=audioCtx.createGain();g.connect(audioCtx.destination);g.gain.setValueAtTime(0.035,when);g.gain.exponentialRampToValueAtTime(0.0001,when+0.06);const o=audioCtx.createOscillator();o.type="square";o.frequency.value=7200;o.connect(g);o.start(when);o.stop(when+0.07);}
 function scheduleMusic(){
 if(!musicOn||!audioCtx||audioCtx.state==="closed")return;
 try{
 while(nextNoteTime<audioCtx.currentTime+0.6){
 const song=SONGS[songIdx];const [freq,beats]=song.melody[musicStep];
 if(freq)bell(freq,nextNoteTime);
+if(song.pop){const bar=Math.floor(totalBeats/4)%4;const roots=[130.81,174.61,196,164.81];if(Math.abs(totalBeats%1)<0.01)bass(roots[bar]*(totalBeats%2?1.5:1),nextNoteTime);if(Math.abs((totalBeats+.5)%1)<0.01)hat(nextNoteTime);}
 nextNoteTime+=beats*BEAT;totalBeats+=beats;musicStep++;
 if(musicStep>=song.melody.length){musicStep=0;songIdx=(songIdx+1)%SONGS.length;songStartBeat=totalBeats;}}}catch(e){/* 无声环境调度失败不影响开关状态 */}}
 function updateKaraoke(){const bar=$("karaokeBar"),line=$("karaokeLine");if(!bar||!line)return;
-bar.style.display=musicOn?"block":"none";if(!musicOn)return;if(!audioCtx){line.textContent="🎤 Jingle bells, jingle bells, jingle all the way!";return;}
+bar.style.display=musicOn?"block":"none";if(!musicOn)return;if(!audioCtx){line.textContent="🎤 Merry Christmas tonight, let the lights shine bright!";return;}
 const elapsed=Math.max(0,(audioCtx.currentTime-(nextNoteTime-totalBeats*BEAT))/BEAT);
 const song=SONGS[songIdx];const pos=Math.max(0,elapsed-songStartBeat);
 let cur=song.lines[0][1];for(const [at,text] of song.lines){if(pos>=at)cur=text;}
