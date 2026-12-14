@@ -64,12 +64,6 @@ button:focus-visible,input:focus-visible,textarea:focus-visible,select:focus-vis
 .tpls{display:grid;grid-template-columns:repeat(3,1fr);gap:10px}
 .tpl{height:86px;border-radius:14px;border:3px solid transparent;cursor:pointer;display:flex;align-items:flex-end;padding:8px;font-size:12px;font-weight:700;color:#fff;text-shadow:0 1px 6px rgba(0,0,0,.6)}
 .tpl.sel{border-color:var(--gold);box-shadow:0 0 0 3px rgba(244,201,93,.35)}
-.custom-tpl{margin-top:12px;background:rgba(255,255,255,.06);border:1px dashed var(--gold);border-radius:14px;padding:14px}
-.custom-tpl h3{font-size:14px;margin-bottom:4px}.custom-tpl p{color:var(--muted);font-size:12px;line-height:1.55}
-.custom-grid{display:grid;grid-template-columns:repeat(auto-fit,minmax(118px,1fr));gap:10px;margin-top:8px}
-.custom-grid label{margin:4px 0}.custom-grid input[type=color]{width:100%;height:44px;border:1px solid var(--line);border-radius:12px;background:rgba(255,255,255,.08);padding:4px;cursor:pointer}
-.custom-grid input[type=text]{min-height:44px}
-.card.custom,.wish.custom{background-size:cover;background-position:center}
 label{display:block;font-size:13px;color:var(--muted);margin:14px 0 6px}
 input[type=text],textarea,select{width:100%;min-height:44px;background:rgba(255,255,255,.08);border:1px solid var(--line);border-radius:var(--radius-sm);color:var(--ink);padding:12px;font:inherit}
 select option{color:#111}
@@ -119,7 +113,7 @@ textarea{min-height:92px;resize:vertical}
 .match-box{margin-top:16px;background:rgba(255,255,255,.06);border:1px dashed var(--gold);border-radius:14px;padding:16px;display:none;line-height:1.65}
 footer{text-align:center;color:var(--muted);font-size:12.5px;margin-top:34px;line-height:1.7}
 footer a{display:inline-flex;align-items:center;min-height:44px;padding:0 6px}
-.toast{z-index:70;position:fixed;left:50%;bottom:26px;transform:translateX(-50%) translateY(80px);background:#10264a;border:1px solid var(--gold);color:var(--ink);padding:13px 20px;border-radius:14px;z-index:9;transition:transform .35s;max-width:90vw;text-align:center;box-shadow:0 16px 40px rgba(0,0,0,.5)}
+.toast{position:fixed;left:50%;bottom:26px;transform:translateX(-50%) translateY(80px);background:#10264a;border:1px solid var(--gold);color:var(--ink);padding:13px 20px;border-radius:14px;z-index:9;transition:transform .35s;max-width:90vw;text-align:center;box-shadow:0 16px 40px rgba(0,0,0,.5)}
 .toast.show{transform:translateX(-50%) translateY(0)}
 .burst{position:fixed;pointer-events:none;z-index:8;font-size:22px;animation:burst 1.4s ease-out forwards}
 @keyframes burst{to{transform:translate(var(--dx),var(--dy)) rotate(200deg);opacity:0}}
@@ -147,46 +141,12 @@ input[type=file]{width:100%;min-height:44px;background:rgba(255,255,255,.08);bor
 .wish .media-note{font-size:12px;opacity:.92;margin-bottom:10px}
 @media(prefers-reduced-motion:reduce){html{scroll-behavior:auto}*{animation-duration:.01ms!important;animation-iteration-count:1!important;transition-duration:.01ms!important;scroll-behavior:auto!important}}
 #karaokeBar{display:none;margin:10px auto 0;max-width:760px;text-align:center;padding:10px 14px;border-radius:14px;background:rgba(0,0,0,.28);color:#fff;font-weight:700;letter-spacing:.02em}#karaokeBar small{display:block;opacity:.85;font-weight:600;margin-bottom:4px}#karaokeLine{font-size:clamp(17px,3.4vw,24px);text-shadow:0 2px 12px rgba(255,190,60,.55)}
-#santaBg{position:fixed;top:64px;left:-340px;width:min(320px,72vw);z-index:50;pointer-events:none;opacity:.92;filter:drop-shadow(0 10px 24px rgba(0,0,0,.35));animation:santaFly 42s linear infinite}
+#santaBg{position:fixed;top:64px;left:-340px;width:min(320px,72vw);z-index:1;pointer-events:none;opacity:.92;filter:drop-shadow(0 10px 24px rgba(0,0,0,.35));animation:santaFly 42s linear infinite}
 #santaBg svg{width:100%;height:auto;display:block;animation:santaBob 3.2s ease-in-out infinite}
 @keyframes santaFly{0%{transform:translateX(0) translateY(0)}50%{transform:translateX(calc(50vw + 170px)) translateY(-18px)}100%{transform:translateX(calc(100vw + 680px)) translateY(0)}}
 @keyframes santaBob{0%,100%{transform:translateY(0) rotate(-1deg)}50%{transform:translateY(-8px) rotate(1deg)}}
 @media(max-width:640px){#santaBg{top:96px;width:210px;left:-230px;opacity:.8}}
 @media(prefers-reduced-motion:reduce){#santaBg{left:auto;right:8px;animation:none}#santaBg svg{animation:none}}
-
-/* Santa waiting + delivery sequence */
-.preview-wrap{display:flex;align-items:flex-end;justify-content:center;gap:8px}
-.santa-wait{flex:none;width:128px;text-align:center;pointer-events:none}
-.santa-wait svg{width:100%;height:auto;display:block;animation:santaIdle 2.6s ease-in-out infinite;transform-origin:50% 100%}
-.santa-wait .arm-wave{transform-origin:88px 92px;animation:santaWave 1.8s ease-in-out infinite}
-.santa-wait .sack-breathe{transform-origin:28px 150px;animation:sackBreathe 2.6s ease-in-out infinite}
-#santaStatus{margin-top:2px;font-size:12px;font-weight:800;color:var(--gold);background:rgba(0,0,0,.28);border:1px solid var(--line);border-radius:99px;padding:6px 8px;line-height:1.35}
-@keyframes santaIdle{0%,100%{transform:translateY(0)}50%{transform:translateY(-5px)}}
-@keyframes santaWave{0%,100%{transform:rotate(0)}50%{transform:rotate(-22deg)}}
-@keyframes sackBreathe{0%,100%{transform:scale(1)}50%{transform:scale(1.05)}}
-#replayDelivery{margin:10px auto 0;display:block}
-#deliveryScene{position:fixed;inset:0;z-index:60;pointer-events:none;overflow:hidden;display:none;background:radial-gradient(circle at 86% 14%,rgba(255,240,190,.20),transparent 34%),linear-gradient(180deg,rgba(4,12,34,.18),rgba(4,12,34,.42))}
-#deliveryScene.play{display:block}
-#deliveryMoon{position:absolute;top:6%;right:7%;width:92px;height:92px;border-radius:50%;background:radial-gradient(circle at 38% 34%,#fffbe8,#ffe9a8 58%,#f4c95d);box-shadow:0 0 44px 14px rgba(255,233,168,.55)}
-#deliveryGift{position:absolute;left:50%;top:52%;width:86px;height:86px;margin:-43px;opacity:0;transform:scale(.3) rotate(-12deg)}
-#deliveryGift .box{position:absolute;inset:18px 4px 2px;background:linear-gradient(160deg,#e4575f,#b92c3a);border-radius:10px;box-shadow:0 18px 36px rgba(0,0,0,.45)}
-#deliveryGift .lid{position:absolute;left:0;right:0;top:8px;height:22px;background:#f4c95d;border-radius:8px}
-#deliveryGift .ribbon{position:absolute;left:50%;top:0;bottom:0;width:14px;margin-left:-7px;background:#ffe9a8}
-#deliveryGift .bow{position:absolute;left:50%;top:-8px;font-size:30px;transform:translateX(-50%)}
-#deliverySleigh{position:absolute;left:4%;bottom:16%;width:min(430px,78vw);opacity:0;transform:translateY(30px)}
-#deliverySleigh svg{width:100%;height:auto;display:block;filter:drop-shadow(0 14px 24px rgba(0,0,0,.45))}
-#deliveryCaption{position:absolute;left:50%;bottom:7%;transform:translateX(-50%);background:rgba(7,20,46,.82);border:1px solid var(--gold);color:#fff;border-radius:99px;padding:10px 18px;font-weight:900;white-space:nowrap;max-width:92vw}
-#deliveryScene[data-stage="1"] #deliveryGift{animation:giftPack .9s cubic-bezier(.2,.9,.3,1.25) forwards}
-#deliveryScene[data-stage="2"] #deliveryGift{animation:giftToSleigh .95s ease-in forwards}
-#deliveryScene[data-stage="2"] #deliverySleigh{animation:sleighIn .7s ease-out forwards}
-#deliveryScene[data-stage="3"] #deliverySleigh{animation:sleighToMoon 2.1s cubic-bezier(.35,.05,.6,1) forwards}
-#deliveryScene[data-stage="3"] #deliveryGift{opacity:0}
-@keyframes giftPack{0%{opacity:0;transform:scale(.3) rotate(-14deg)}60%{opacity:1;transform:scale(1.14) rotate(5deg)}100%{opacity:1;transform:scale(1) rotate(0)}}
-@keyframes giftToSleigh{0%{opacity:1;transform:translate(0,0) scale(1)}100%{opacity:0;transform:translate(-34vw,18vh) scale(.42) rotate(-16deg)}}
-@keyframes sleighIn{from{opacity:0;transform:translate(-40px,36px)}to{opacity:1;transform:translate(0,0)}}
-@keyframes sleighToMoon{0%{opacity:1;transform:translate(0,0) scale(1)}55%{opacity:1;transform:translate(38vw,-34vh) scale(.72) rotate(-5deg)}100%{opacity:0;transform:translate(74vw,-62vh) scale(.34) rotate(-9deg)}}
-@media(max-width:640px){.preview-wrap{gap:2px}.santa-wait{width:82px}#santaStatus{font-size:10.5px;padding:5px 4px}#deliveryMoon{width:64px;height:64px}#deliverySleigh{bottom:20%}#deliveryCaption{font-size:13px}}
-@media(prefers-reduced-motion:reduce){.santa-wait svg,.santa-wait .arm-wave,.santa-wait .sack-breathe{animation:none}}
 </style>
 </head>
 <body>
@@ -220,23 +180,6 @@ input[type=file]{width:100%;min-height:44px;background:rgba(255,255,255,.08);bor
 <section class="panel">
 <h2 data-i18n="step1">① 选一款模板（海报 / 明信片风）</h2>
 <div class="tpls" id="tpls"></div>
-<div class="custom-tpl" id="customTplBox">
-<h3 data-i18n="customTplTitle">🎨 自定义模板</h3>
-<p data-i18n="customTplSub">上传自己的背景图，或选渐变与字体颜色；预览、下载、祝福墙同步生效，只保存在本浏览器。</p>
-<label for="customBgInput" data-i18n="customBgLabel">背景图（可选，自动压缩）</label>
-<input type="file" id="customBgInput" accept="image/*">
-<div class="custom-grid">
-<label><span data-i18n="customC1">渐变色 1</span><input type="color" id="customC1" value="#123a6d"></label>
-<label><span data-i18n="customC2">渐变色 2</span><input type="color" id="customC2" value="#c62f42"></label>
-<label><span data-i18n="customInk">字体颜色</span><input type="color" id="customInk" value="#fff3d6"></label>
-<label><span data-i18n="customDeco">卡面图案</span><input type="text" id="customDeco" maxlength="4" value="🎨"></label>
-</div>
-<div class="actions" style="margin-top:10px">
-<button class="btn-gold" id="customApply" type="button" data-i18n="customApply">使用自定义模板</button>
-<button class="btn-ghost" id="customBgRemove" type="button" data-i18n="customBgRemove">移除背景图</button>
-</div>
-<div class="media-status" id="customStatus"></div>
-</div>
 <h2 style="margin-top:22px" data-i18n="step2">② 写下祝福</h2>
 <label for="toInput" data-i18n="toLabel">送给谁</label><input type="text" id="toInput" maxlength="40">
 <label for="msgInput" data-i18n="msgLabel">祝福语</label><textarea id="msgInput" maxlength="180"></textarea>
@@ -286,22 +229,10 @@ input[type=file]{width:100%;min-height:44px;background:rgba(255,255,255,.08);bor
 </section>
 <section class="panel">
 <h2 data-i18n="preview">③ 预览</h2>
-<div class="preview-wrap"><div class="stage"><div class="card t1" id="card"><div class="inner">
+<div class="stage"><div class="card t1" id="card"><div class="inner">
 <div class="deco" id="deco">🎄</div><div class="media" id="cardMedia"></div><div class="to" id="cardTo"></div><div class="msg" id="cardMsg"></div><div class="from" id="cardFrom"></div><div class="contact-line" id="cardContact"></div>
 <div class="match-code" id="cardCode"></div><div class="foot">Merry Christmas · Happy New Year</div><div class="make-one">Make one for someone else 🎄</div>
-</div></div></div><aside class="santa-wait" aria-label="圣诞老人等待收取祝福"><svg viewBox="0 0 140 190" xmlns="http://www.w3.org/2000/svg" role="img" aria-label="站立的圣诞老人">
-<g class="sack-breathe"><path d="M8 158 Q2 118 24 108 Q48 118 42 158 Q25 170 8 158Z" fill="#7a4a21"/><path d="M16 112 Q25 100 34 112" fill="none" stroke="#f4c95d" stroke-width="5" stroke-linecap="round"/><rect x="15" y="128" width="20" height="18" rx="3" fill="#2fae6e"/><path d="M25 128v18M15 137h20" stroke="#ffe9a8" stroke-width="3"/></g>
-<path d="M58 176 L62 132 L78 132 L82 176Z" fill="#8f1d2c"/><path d="M84 176 L88 132 L104 132 L108 176Z" fill="#8f1d2c"/>
-<rect x="52" y="172" width="34" height="12" rx="6" fill="#2b2118"/><rect x="82" y="172" width="34" height="12" rx="6" fill="#2b2118"/>
-<path d="M48 138 Q44 82 82 78 Q120 82 116 138 Q82 150 48 138Z" fill="#c62f42"/><path d="M82 78 L82 142" stroke="#fff3d6" stroke-width="9"/>
-<rect x="50" y="118" width="64" height="13" rx="4" fill="#2b2118"/><rect x="74" y="119" width="16" height="11" rx="2" fill="none" stroke="#f4c95d" stroke-width="3"/>
-<path d="M52 90 Q34 108 40 128" fill="none" stroke="#c62f42" stroke-width="15" stroke-linecap="round"/><circle cx="41" cy="131" r="8" fill="#ffd9b3"/>
-<g class="arm-wave"><path d="M112 90 Q132 76 130 54" fill="none" stroke="#c62f42" stroke-width="15" stroke-linecap="round"/><circle cx="130" cy="50" r="9" fill="#ffd9b3"/></g>
-<circle cx="82" cy="58" r="27" fill="#ffd9b3"/><path d="M56 62 Q58 98 82 104 Q106 98 108 62 Q96 76 82 74 Q68 76 56 62Z" fill="#fff"/>
-<circle cx="73" cy="56" r="3.2" fill="#263238"/><circle cx="91" cy="56" r="3.2" fill="#263238"/><circle cx="82" cy="64" r="4.5" fill="#e88a7a"/>
-<path d="M54 44 Q70 8 104 16 Q122 22 112 42 Q82 30 54 44Z" fill="#c62f42"/><rect x="52" y="38" width="62" height="13" rx="7" fill="#fff"/><circle cx="112" cy="20" r="9" fill="#fff"/>
-</svg><div id="santaStatus">🎅 等你写好祝福，我来收件</div></aside></div>
-<button class="btn-ghost" id="replayDelivery" type="button">🎅 重播圣诞老人送礼动画</button>
+</div></div></div>
 <p class="hint" data-i18n="hint">小彩蛋：连点卡片上的图案三次，有惊喜。下载图为 1080×1350，适配 Instagram / Facebook 竖版。</p>
 </section>
 </div>
@@ -382,24 +313,9 @@ I18N.en.mediaVideoOk=d=>"🎬 Video added ("+d+"s, local preview only; share lin
 I18N.en.mediaVideoWall="🎬 Video wish (video stays in the sender's browser; not playable here after refresh)";
 I18N.zh.musicOff="圣诞音乐";I18N.zh.musicOn="音乐播放中";I18N.zh.musicPaused="音乐已暂停";
 I18N.en.musicOff="Christmas music";I18N.en.musicOn="Music on";I18N.en.musicPaused="Music paused";
-I18N.zh.customTplTitle="🎨 自定义模板";I18N.zh.customTplSub="上传自己的背景图，或选渐变与字体颜色；预览、下载、祝福墙同步生效，只保存在本浏览器。";
-I18N.zh.customBgLabel="背景图（可选，自动压缩）";I18N.zh.customC1="渐变色 1";I18N.zh.customC2="渐变色 2";I18N.zh.customInk="字体颜色";I18N.zh.customDeco="卡面图案";
-I18N.zh.customApply="使用自定义模板";I18N.zh.customBgRemove="移除背景图";I18N.zh.customName="自定义模板";
-I18N.zh.customSaved="🎨 自定义模板已保存并生效（仅本浏览器）";I18N.zh.customBgOk="🖼️ 背景图已加入自定义模板";I18N.zh.customBgGone="背景图已移除，保留渐变与字体颜色";I18N.zh.customBad="只支持图片文件，请重新选择。";
-I18N.en.customTplTitle="🎨 Custom template";I18N.en.customTplSub="Upload your own background, or pick gradient and text colors. Preview, download and wish wall update together; saved only in this browser.";
-I18N.en.customBgLabel="Background image (optional, auto-compressed)";I18N.en.customC1="Gradient color 1";I18N.en.customC2="Gradient color 2";I18N.en.customInk="Text color";I18N.en.customDeco="Card motif";
-I18N.en.customApply="Use custom template";I18N.en.customBgRemove="Remove background";I18N.en.customName="Custom template";
-I18N.en.customSaved="🎨 Custom template saved and applied (this browser only)";I18N.en.customBgOk="🖼️ Background added to your custom template";I18N.en.customBgGone="Background removed; gradient and text colors kept";I18N.en.customBad="Images only — please pick another file.";
 let lang=localStorage.getItem("xmas_lang")||"zh";
 let musicOn=false; /* 提前声明：applyLang→updateMusicBtn 在音乐模块前调用，避免 TDZ 中断初始化 */
-const CUSTOM_KEY="xmas_custom_tpl_v1";
-function loadCustom(){try{const c=JSON.parse(localStorage.getItem(CUSTOM_KEY))||{};return{c1:c.c1||"#123a6d",c2:c.c2||"#c62f42",ink:c.ink||"#fff3d6",deco:c.deco||"🎨",bg:c.bg||""};}catch(e){return{c1:"#123a6d",c2:"#c62f42",ink:"#fff3d6",deco:"🎨",bg:""};}}
-let customTpl=loadCustom();
-const CUSTOM_TEMPLATE={id:"custom",deco:customTpl.deco,name:{zh:"自定义模板",en:"Custom template"},colors:[customTpl.c1,customTpl.c2,customTpl.c1],ink:customTpl.ink};
-function syncCustomTemplate(){CUSTOM_TEMPLATE.deco=customTpl.deco||"🎨";CUSTOM_TEMPLATE.colors=[customTpl.c1,customTpl.c2,customTpl.c1];CUSTOM_TEMPLATE.ink=customTpl.ink;}
-function saveCustom(){syncCustomTemplate();try{localStorage.setItem(CUSTOM_KEY,JSON.stringify(customTpl));}catch(e){try{localStorage.setItem(CUSTOM_KEY,JSON.stringify({...customTpl,bg:""}));}catch(_){}}}
-function customBgStyle(){return customTpl.bg?`linear-gradient(rgba(0,0,0,.28),rgba(0,0,0,.28)),url("${customTpl.bg}") center/cover no-repeat`:`linear-gradient(160deg,${customTpl.c1},${customTpl.c2} 58%,${customTpl.c1})`;}
-let tpl=localStorage.getItem("xmas_tpl")==="custom"?CUSTOM_TEMPLATE:(TEMPLATES.find(x=>x.id===localStorage.getItem("xmas_tpl"))||TEMPLATES[0]);
+let tpl=TEMPLATES[0];
 const $=id=>document.getElementById(id);
 const t=()=>I18N[lang];
 // 联系方式脱敏：只展示/保存打码版，完整联系方式不明文落盘
@@ -424,7 +340,7 @@ const REDUCED_MOTION=window.matchMedia&&window.matchMedia("(prefers-reduced-moti
 const SCROLL_BEHAVIOR=REDUCED_MOTION?"auto":"smooth";
 function toast(s){const el=$("toast");el.textContent=s;el.classList.add("show");clearTimeout(el._h);el._h=setTimeout(()=>el.classList.remove("show"),2800);}
 function burst(x,y){if(REDUCED_MOTION)return;const icons=["✨","❄️","🎁","⭐","🎄"];for(let i=0;i<16;i++){const s=document.createElement("span");s.className="burst";s.textContent=icons[i%icons.length];s.style.left=x+"px";s.style.top=y+"px";s.style.setProperty("--dx",(Math.random()*320-160)+"px");s.style.setProperty("--dy",(Math.random()*-260-40)+"px");document.body.appendChild(s);setTimeout(()=>s.remove(),1500);}}
-function renderTpls(){const box=$("tpls");box.innerHTML="";[...TEMPLATES,CUSTOM_TEMPLATE].forEach(tp=>{const d=document.createElement("div");d.className="tpl "+tp.id+(tp.id===tpl.id?" sel":"");if(tp.id==="custom"){d.style.background=customBgStyle();d.style.color=customTpl.ink;}d.textContent=tp.deco+" "+(tp.id==="custom"?t().customName:tp.name[lang]);d.setAttribute("role","button");d.tabIndex=0;d.setAttribute("aria-label",tp.name[lang]);d.setAttribute("aria-pressed",tp.id===tpl.id?"true":"false");const pick=()=>{tpl=tp;try{localStorage.setItem("xmas_tpl",tp.id);}catch(e){}renderTpls();renderCard();};d.onclick=pick;d.onkeydown=e=>{if(e.key==="Enter"||e.key===" "){e.preventDefault();pick();}};box.appendChild(d);});}
+function renderTpls(){const box=$("tpls");box.innerHTML="";TEMPLATES.forEach(tp=>{const d=document.createElement("div");d.className="tpl "+tp.id+(tp.id===tpl.id?" sel":"");d.textContent=tp.deco+" "+(tp.id==="custom"?t().customName:tp.name[lang]);d.setAttribute("role","button");d.tabIndex=0;d.setAttribute("aria-label",tp.name[lang]);d.setAttribute("aria-pressed",tp.id===tpl.id?"true":"false");const pick=()=>{tpl=tp;try{localStorage.setItem("xmas_tpl",tp.id);}catch(e){}renderTpls();renderCard();};d.onclick=pick;d.onkeydown=e=>{if(e.key==="Enter"||e.key===" "){e.preventDefault();pick();}};box.appendChild(d);});}
 function values(){const rawContact=$("contactInput").value.trim();
 return{to:$("toInput").value.trim(),msg:$("msgInput").value.trim(),from:$("fromInput").value.trim(),city:$("cityInput").value.trim(),friend:$("friendSwitch").checked,contactMasked:rawContact?maskContact(rawContact):(savedSender.contactMasked||"")};}
 function senderName(v){return v.from||t().anonymous;}
@@ -470,39 +386,24 @@ if(!currentMedia){box.style.display="none";return;}
 box.style.display="block";
 if(currentMedia.type==="image"){const img=document.createElement("img");img.src=currentMedia.thumb;img.alt="";box.appendChild(img);}
 else{const v=document.createElement("video");v.src=currentMedia.url;v.controls=true;v.playsInline=true;v.preload="metadata";box.appendChild(v);}}
-function renderCard(){const v=values();const cardEl=$("card");cardEl.className="card "+tpl.id;if(tpl.id==="custom"){cardEl.style.background=customBgStyle();cardEl.style.color=customTpl.ink;}else{cardEl.style.background="";cardEl.style.color="";}$("deco").textContent=tpl.deco;$("cardTo").textContent=v.to?t().dear+v.to:"";$("cardMsg").textContent=v.msg||(lang==="zh"?"愿你圣诞快乐，新年胜意 ✨":"Merry Christmas & Happy New Year ✨");$("cardFrom").textContent=t().fromPrefix+senderName(v)+(v.city?" · "+v.city:"");
+function renderCard(){const v=values();$("card").className="card "+tpl.id;$("deco").textContent=tpl.deco;$("cardTo").textContent=v.to?t().dear+v.to:"";$("cardMsg").textContent=v.msg||(lang==="zh"?"愿你圣诞快乐，新年胜意 ✨":"Merry Christmas & Happy New Year ✨");$("cardFrom").textContent=t().fromPrefix+senderName(v)+(v.city?" · "+v.city:"");
 $("cardContact").textContent=v.contactMasked?t().contactPrefix+v.contactMasked:"";renderCardMedia();if(window.__xmasPlay)window.__xmasPlay.refreshCode();}
-function initCustomControls(){
-$("customC1").value=customTpl.c1;$("customC2").value=customTpl.c2;$("customInk").value=customTpl.ink;$("customDeco").value=customTpl.deco;
-const applyCustom=(msg)=>{customTpl={...customTpl,c1:$("customC1").value,c2:$("customC2").value,ink:$("customInk").value,deco:$("customDeco").value.trim()||"🎨"};saveCustom();tpl=CUSTOM_TEMPLATE;try{localStorage.setItem("xmas_tpl","custom");}catch(e){}renderTpls();renderCard();if(msg)$("customStatus").textContent=msg;};
-["customC1","customC2","customInk","customDeco"].forEach(id=>$(id).addEventListener("input",()=>applyCustom("")));
-$("customApply").onclick=()=>{applyCustom(t().customSaved);toast(t().customSaved);};
-$("customBgRemove").onclick=()=>{customTpl.bg="";$("customBgInput").value="";saveCustom();tpl=CUSTOM_TEMPLATE;renderTpls();renderCard();$("customStatus").textContent=t().customBgGone;};
-$("customBgInput").addEventListener("change",async e=>{
-const file=e.target.files&&e.target.files[0];if(!file)return;
-if(!file.type.startsWith("image/")){$("customStatus").textContent=t().customBad;e.target.value="";return;}
-try{const url=URL.createObjectURL(file);const bg=await new Promise((resolve,reject)=>{const img=new Image();img.onload=()=>{URL.revokeObjectURL(url);const max=900,scale=Math.min(1,max/Math.max(img.width,img.height));const c=document.createElement("canvas");c.width=Math.max(1,Math.round(img.width*scale));c.height=Math.max(1,Math.round(img.height*scale));c.getContext("2d").drawImage(img,0,0,c.width,c.height);try{resolve(c.toDataURL("image/jpeg",0.72));}catch(err){reject(err);}};img.onerror=reject;img.src=url;});
-customTpl.bg=bg;applyCustom(t().customBgOk);}catch(_){$("customStatus").textContent=t().customBad;e.target.value="";}});
-}
-initCustomControls();
 function applyLang(){document.documentElement.lang=lang==="zh"?"zh-CN":"en";document.querySelectorAll("[data-i18n]").forEach(el=>{const k=el.getAttribute("data-i18n");if(t()[k])el.textContent=t()[k];});$("toInput").placeholder=t().toPh;$("msgInput").placeholder=t().msgPh;$("fromInput").placeholder=t().fromPh;$("cityInput").placeholder=t().cityPh;$("contactInput").placeholder=t().contactPh;
 $("contactHint").textContent=savedSender.contactMasked?t().savedContact(savedSender.contactMasked):t().contactHint;$("friendSwitch").setAttribute("aria-label",t().friendSwitchLabel);$("cityFilter").setAttribute("aria-label",t().cityFilterLabel);localStorage.setItem("xmas_lang",lang);renderTpls();renderCard();renderWall();if(typeof renderCountdown==="function")renderCountdown();try{if(typeof updateMusicBtn==="function")updateMusicBtn();}catch(e){}}
 $("langBtn").onclick=()=>{lang=lang==="zh"?"en":"zh";applyLang();};
 if(savedSender.from&&!$("fromInput").value)$("fromInput").value=savedSender.from;
 ["toInput","msgInput","fromInput","cityInput","contactInput"].forEach(id=>$(id).addEventListener("input",renderCard));
 $("surpriseBtn").onclick=e=>{const a=SURPRISES[lang];$("msgInput").value=a[Math.floor(Math.random()*a.length)];renderCard();burst(e.clientX,e.clientY);};
-$("openBtn").onclick=()=>{const c=$("card");c.classList.remove("open");void c.offsetWidth;c.classList.add("open");const r=c.getBoundingClientRect();burst(r.left+r.width/2,r.top+80);if(window.playSantaDelivery)window.playSantaDelivery();};
+$("openBtn").onclick=()=>{const c=$("card");c.classList.remove("open");void c.offsetWidth;c.classList.add("open");const r=c.getBoundingClientRect();burst(r.left+r.width/2,r.top+80);};
 let decoClicks=0;
 $("deco").onclick=e=>{decoClicks++;if(decoClicks>=3){decoClicks=0;toast(t().egg);burst(e.clientX,e.clientY);if(!$("msgInput").value.trim()){$("msgInput").value=SURPRISES[lang][0];renderCard();}}};
 function wrapText(ctx,text,maxW){const lines=[];text.split("\n").forEach(par=>{let line="";for(const ch of par){if(ctx.measureText(line+ch).width>maxW&&line){lines.push(line);line=ch;}else line+=ch;}lines.push(line);});return lines;}
 $("downloadBtn").onclick=async()=>{
 const v=values();
-let photoImg=null,customBgImg=null;
-if(tpl.id==="custom"&&customTpl.bg){customBgImg=await new Promise(res=>{const i=new Image();i.onload=()=>res(i);i.onerror=()=>res(null);i.src=customTpl.bg;});}
-if(currentMedia&&currentMedia.type==="image"){photoImg=await new Promise(res=>{const i=new Image();i.onload=()=>res(i);i.onerror=()=>res(null);i.src=currentMedia.thumb;});}const msg=v.msg||(lang==="zh"?"愿你圣诞快乐，新年胜意 ✨":"Merry Christmas & Happy New Year ✨");
+ia.thumb;});}const msg=v.msg||(lang==="zh"?"愿你圣诞快乐，新年胜意 ✨":"Merry Christmas & Happy New Year ✨");
 const W=1080,H=1350,c=document.createElement("canvas");c.width=W;c.height=H;const x=c.getContext("2d");
 const g=x.createLinearGradient(0,0,W,H);g.addColorStop(0,tpl.colors[0]);g.addColorStop(.55,tpl.colors[1]);g.addColorStop(1,tpl.colors[2]);
-x.fillStyle=g;x.fillRect(0,0,W,H);if(customBgImg){const sc=Math.max(W/customBgImg.width,H/customBgImg.height),dw=customBgImg.width*sc,dh=customBgImg.height*sc;x.drawImage(customBgImg,(W-dw)/2,(H-dh)/2,dw,dh);x.fillStyle="rgba(0,0,0,.28)";x.fillRect(0,0,W,H);}x.strokeStyle="rgba(255,255,255,.35)";x.lineWidth=4;x.strokeRect(36,36,W-72,H-72);
+x.fillStyle=g;x.fillRect(0,0,W,H);x.strokeStyle="rgba(255,255,255,.35)";x.lineWidth=4;x.strokeRect(36,36,W-72,H-72);
 x.fillStyle="rgba(255,255,255,.75)";for(let i=0;i<140;i++){x.beginPath();x.arc(Math.random()*W,Math.random()*H,Math.random()*3+1,0,7);x.fill();}
 x.fillStyle=tpl.ink;x.textAlign="center";x.font="150px serif";x.fillText(tpl.deco,W/2,250);if(window.__xmasPlay&&v.msg){x.font="bold 32px monospace";x.textAlign="right";x.globalAlpha=.92;x.fillText(window.__xmasPlay.codeFor(v),W-64,84);x.globalAlpha=1;x.textAlign="center";}
 let y=360;
@@ -542,13 +443,13 @@ const shown=sel.value?wall.filter(w=>w.city===sel.value):wall;
 $("wallEmpty").style.display=shown.length?"none":"block";
 $("wallCount").textContent=shown.length?t().count(shown.length):"";
 shown.slice().reverse().forEach(item=>{
-const tp=item.tpl==="custom"?CUSTOM_TEMPLATE:(TEMPLATES.find(x=>x.id===item.tpl)||TEMPLATES[0]);
-const d=document.createElement("div");d.className="wish "+tp.id;if(tp.id==="custom"){const cs=item.custom||customTpl;d.style.background=cs.bg?`linear-gradient(rgba(0,0,0,.28),rgba(0,0,0,.28)),url("${cs.bg}") center/cover no-repeat`:`linear-gradient(160deg,${cs.c1},${cs.c2} 58%,${cs.c1})`;d.style.color=cs.ink;}if(item.code)d.dataset.code=item.code;
+const tp=TEMPLATES.find(x=>x.id===item.tpl)||TEMPLATES[0];
+const d=document.createElement("div");d.className="wish "+tp.id;if(item.code)d.dataset.code=item.code;
 if(item.mediaThumb){const md=document.createElement("div");md.className="media";const im=document.createElement("img");im.src=item.mediaThumb;im.alt="";im.loading="lazy";md.appendChild(im);d.appendChild(md);}
 else if(item.mediaType==="video"){const surl=sessionVideoUrls.get(item.id);
 if(surl){const md=document.createElement("div");md.className="media";const vd=document.createElement("video");vd.src=surl;vd.controls=true;vd.playsInline=true;vd.preload="metadata";md.appendChild(vd);d.appendChild(md);}
 else{const note=document.createElement("div");note.className="media-note";note.textContent=t().mediaVideoWall;d.appendChild(note);}}
-const m=document.createElement("div");m.className="m";m.textContent=((item.custom&&item.custom.deco)||tp.deco)+" "+item.msg;
+const m=document.createElement("div");m.className="m";m.textContent=tp.deco+" "+item.msg;
 const meta=document.createElement("div");meta.className="meta";
 const who=document.createElement("span");who.textContent=(item.city?"📍"+item.city+" ":"")+(item.to?t().dear+item.to+" ":"")+t().fromPrefix+(item.from||t().anonymous);
 meta.appendChild(who);
@@ -567,11 +468,11 @@ $("pinBtn").onclick=e=>{
 const v=values();if(!v.msg){toast(t().needMsg);$("msgInput").focus();return;}
 const wall=loadWall();const wid=Date.now();
 wall.push({id:wid,code:window.__xmasPlay?window.__xmasPlay.codeFor(v):"",tpl:tpl.id,to:v.to,msg:v.msg,from:v.from,contactMasked:v.contactMasked,city:v.city,friend:v.friend,likes:0,ts:new Date().toISOString(),
-mediaType:currentMedia?currentMedia.type:"",mediaThumb:currentMedia&&currentMedia.type==="image"?currentMedia.thumb:"",custom:tpl.id==="custom"?{...customTpl}:null});
+mediaType:currentMedia?currentMedia.type:"",mediaThumb:currentMedia&&currentMedia.type==="image"?currentMedia.thumb:""});
 if(currentMedia&&currentMedia.type==="video")sessionVideoUrls.set(wid,currentMedia.url);
 saveSender(v.from,v.contactMasked);
-saveWall(wall);renderWall();toast(t().pinned);if(window.playSantaDelivery)window.playSantaDelivery();burst(e.clientX,e.clientY);recordAggregate("pin");
-setTimeout(()=>document.querySelector(".wall")?.scrollIntoView?.({behavior:SCROLL_BEHAVIOR}),REDUCED_MOTION?600:3400);};
+saveWall(wall);renderWall();toast(t().pinned);burst(e.clientX,e.clientY);recordAggregate("pin");
+document.querySelector(".wall").scrollIntoView({behavior:SCROLL_BEHAVIOR});};
 $("matchBtn").onclick=e=>{
 const box=$("matchBox");box.style.display="block";
 if(!$("friendSwitch").checked){box.textContent=t().matchNeed;return;}
@@ -754,30 +655,6 @@ const a=document.createElement("a");a.download="christmas-countdown-share.png";a
 toast(t().countdownDone);recordAggregate("countdown_card");};
 try{applyLang();}catch(e){console.warn("play init",e);}
 
-
-/* Santa delivery sequence: pack -> load sleigh -> fly to moon */
-(function(){let playing=false,timers=[];
-window.playSantaDelivery=function(){const scene=$("deliveryScene"),cap=$("deliveryCaption"),status=$("santaStatus");if(!scene||playing)return;playing=true;
-timers.forEach(clearTimeout);timers=[];
-const set=(stage,text,santa)=>{scene.dataset.stage=String(stage);if(cap)cap.textContent=text;if(status&&santa)status.textContent=santa;};
-scene.classList.add("play");set(1,"🎁 正在把祝福打包进礼物盒…","🎅 收到啦，正在打包！");
-const step=REDUCED_MOTION?350:1050;
-timers.push(setTimeout(()=>set(2,"🛷 装进礼物袋，上雪橇！","🎅 装车出发！"),step));
-timers.push(setTimeout(()=>set(3,"🦌 驯鹿拉车，向月亮奔赴送礼…","🌙 祝福已启程！"),step*2));
-timers.push(setTimeout(()=>{scene.classList.remove("play");scene.dataset.stage="0";playing=false;if(status)status.textContent="🎅 送达路上！再写一张？";},step*2+(REDUCED_MOTION?500:2250)));};
-const replay=$("replayDelivery");if(replay)replay.onclick=()=>window.playSantaDelivery();})();
-</script>
-<div id="deliveryScene" data-stage="0" aria-hidden="true"><div id="deliveryMoon"></div>
-<div id="deliveryGift"><div class="box"></div><div class="ribbon"></div><div class="lid"></div><div class="bow">🎀</div></div>
-<div id="deliverySleigh"><svg viewBox="0 0 460 190" xmlns="http://www.w3.org/2000/svg" role="img" aria-label="圣诞老人驾驶驯鹿雪橇送礼物">
-<path d="M28 92 Q60 58 96 78 L118 96 Q92 122 52 116 Q26 110 28 92Z" fill="#8a5a33"/><path d="M34 84 Q14 62 8 40 M30 72 Q10 66 2 52 M40 78 Q34 52 44 34" fill="none" stroke="#d9b382" stroke-width="6" stroke-linecap="round"/>
-<circle cx="42" cy="92" r="5" fill="#263238"/><circle cx="27" cy="100" r="7" fill="#e4575f"/><path d="M70 112 L58 146 M98 112 L104 146" stroke="#6e4423" stroke-width="9" stroke-linecap="round"/>
-<path d="M112 100 Q190 82 268 104" fill="none" stroke="#f4c95d" stroke-width="5" stroke-dasharray="8 7"/>
-<path d="M258 150 Q330 168 414 132 L398 104 L286 104 Q258 122 258 150Z" fill="#b92c3a"/><path d="M246 166 Q340 184 438 140" fill="none" stroke="#f4c95d" stroke-width="8" stroke-linecap="round"/>
-<path d="M292 104 Q286 66 316 58 Q348 66 342 104Z" fill="#7a4a21"/><rect x="302" y="76" width="30" height="26" rx="4" fill="#2fae6e"/><path d="M317 76v26M302 89h30" stroke="#ffe9a8" stroke-width="4"/>
-<circle cx="372" cy="62" r="24" fill="#ffd9b3"/><path d="M350 66 Q354 96 372 100 Q390 96 394 66 Q382 78 372 76 Q362 78 350 66Z" fill="#fff"/>
-<path d="M348 50 Q362 20 390 26 Q404 32 396 48 Q372 38 348 50Z" fill="#c62f42"/><rect x="346" y="44" width="52" height="11" rx="6" fill="#fff"/><circle cx="396" cy="28" r="8" fill="#fff"/>
-<path d="M344 112 Q340 82 372 80 Q402 84 400 112Z" fill="#c62f42"/><path d="M352 92 Q326 88 306 100" fill="none" stroke="#c62f42" stroke-width="13" stroke-linecap="round"/>
-</svg></div><div id="deliveryCaption">🎁 正在把祝福打包进礼物盒…</div></div>
+  </script>
 </body>
 </html>
