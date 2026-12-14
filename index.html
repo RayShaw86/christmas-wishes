@@ -121,6 +121,14 @@ footer a{display:inline-flex;align-items:center;min-height:44px;padding:0 6px}
 .ad-config input{margin-bottom:4px}
 .ad-config button{min-height:44px;padding:0 16px;border-radius:99px;border:0;background:var(--gold);color:#231603;font-weight:700;cursor:pointer}
 .contact{margin-top:8px}
+input[type=file]{width:100%;min-height:44px;background:rgba(255,255,255,.08);border:1px dashed var(--line);border-radius:var(--radius-sm);color:var(--ink);padding:10px;font:inherit}
+.media-status{font-size:12.5px;margin-top:6px;line-height:1.55;color:var(--muted)}
+.media-status.err{color:#ff9aa5;font-weight:700}
+.card .media{margin-top:12px;border-radius:14px;overflow:hidden;display:none;flex:none}
+.card .media img,.card .media video{width:100%;max-height:190px;object-fit:cover;display:block}
+.wish .media{margin-bottom:12px;border-radius:12px;overflow:hidden}
+.wish .media img,.wish .media video{width:100%;max-height:200px;object-fit:cover;display:block}
+.wish .media-note{font-size:12px;opacity:.92;margin-bottom:10px}
 @media(prefers-reduced-motion:reduce){html{scroll-behavior:auto}*{animation-duration:.01ms!important;animation-iteration-count:1!important;transition-duration:.01ms!important;scroll-behavior:auto!important}}
 </style>
 </head>
@@ -129,7 +137,8 @@ footer a{display:inline-flex;align-items:center;min-height:44px;padding:0 6px}
 <main class="wrap">
 <header>
 <div class="brand">🎄 <span data-i18n="brand">圣诞 · 新年祝福卡</span><small data-i18n="brandSub">网络祝福 + 轻交友 · 选模板 · 写祝福 · 互送卡片</small></div>
-<button class="btn-ghost" id="langBtn" type="button" aria-label="切换语言 / Switch language">EN / 中文</button>
+<span style="display:flex;gap:8px;flex-wrap:wrap"><button class="btn-ghost" id="musicBtn" type="button" aria-pressed="false">🔔 <span data-i18n="musicOff">圣诞音乐</span></button>
+<button class="btn-ghost" id="langBtn" type="button" aria-label="切换语言 / Switch language">EN / 中文</button></span>
 </header>
 <section class="hero"><h1 data-i18n="heroTitle">把一句祝福，寄给远方的人</h1><div class="hero-en">Free Christmas Cards in Seconds<small>No sign-up · Make &amp; share instantly</small></div><p data-i18n="heroSub">全球打开即用 · 无需注册 · 一分钟生成祝福卡，还能和新朋友互换祝福</p><div class="countdown" id="countdown" role="timer" aria-live="off">🎄 …</div></section>
 <div class="grid">
@@ -143,6 +152,11 @@ footer a{display:inline-flex;align-items:center;min-height:44px;padding:0 6px}
 <label for="contactInput" data-i18n="contactLabel">联系方式（可选，自动脱敏展示）</label><input type="text" id="contactInput" maxlength="80" autocomplete="off">
 <div class="field-hint" id="contactHint"></div>
 <label for="cityInput" data-i18n="cityLabel">所在城市（可选，贴上城市祝福墙）</label><input type="text" id="cityInput" maxlength="40">
+<label for="mediaInput" data-i18n="mediaLabel">照片 / 视频（可选，一张照片或 ≤20 秒、≤20MB 视频）</label>
+<input type="file" id="mediaInput" accept="image/*,video/*">
+<div class="media-status" id="mediaStatus"></div>
+<button class="btn-ghost" id="mediaRemove" type="button" style="display:none;margin-top:8px" data-i18n="mediaRemove">移除照片/视频</button>
+<div class="field-hint" data-i18n="mediaHint">静态站无后端：照片压缩后只保存在本浏览器；视频仅本机预览播放，分享链接不包含照片/视频文件，刷新后视频需重新选择。</div>
 <div class="switch-row"><div><b data-i18n="friendTitle">💌 愿意互送卡片加好友</b><small data-i18n="friendSub">打开后，你的祝福会带上「想交朋友」标记，别人可向你回赠卡片。默认关闭，随时可关；不公开任何联系方式。</small></div>
 <span class="switch"><input type="checkbox" id="friendSwitch" aria-label="愿意互送卡片加好友"><i></i></span></div>
 <div class="actions">
@@ -165,7 +179,7 @@ footer a{display:inline-flex;align-items:center;min-height:44px;padding:0 6px}
 <section class="panel">
 <h2 data-i18n="preview">③ 预览</h2>
 <div class="stage"><div class="card t1" id="card"><div class="inner">
-<div class="deco" id="deco">🎄</div><div class="to" id="cardTo"></div><div class="msg" id="cardMsg"></div><div class="from" id="cardFrom"></div><div class="contact-line" id="cardContact"></div>
+<div class="deco" id="deco">🎄</div><div class="media" id="cardMedia"></div><div class="to" id="cardTo"></div><div class="msg" id="cardMsg"></div><div class="from" id="cardFrom"></div><div class="contact-line" id="cardContact"></div>
 <div class="foot">Merry Christmas · Happy New Year</div><div class="make-one">Make one for someone else 🎄</div>
 </div></div></div>
 <p class="hint" data-i18n="hint">小彩蛋：连点卡片上的图案三次，有惊喜。下载图为 1080×1350，适配 Instagram / Facebook 竖版。</p>
@@ -233,6 +247,21 @@ I18N.en.savedContact=c=>"Saved masked contact: "+c+" (leave blank to reuse; type
 I18N.en.anonymous="Anonymous friend";I18N.en.contactPrefix="📩 ";
 I18N.en.friendSub="When on, your wish carries a 'make friends' badge and others can gift a card back. Off by default, switch off anytime; contact details appear masked only if you choose to add them.";
 I18N.en.privacy="Privacy promise: wishes, signature and masked contact stay in your own browser; full contact details are never stored in plain text. The friends switch is off by default; we never collect or sell personal data. Anonymous aggregates only with your opt-in.";
+// 照片/视频上传（Shaw 需求：一张照片，或视频 ≤20 秒、≤20MB）
+I18N.zh.mediaLabel="照片 / 视频（可选，一张照片或 ≤20 秒、≤20MB 视频）";I18N.zh.mediaRemove="移除照片/视频";
+I18N.zh.mediaHint="静态站无后端：照片压缩后只保存在本浏览器；视频仅本机预览播放，分享链接不包含照片/视频文件，刷新后视频需重新选择。";
+I18N.zh.mediaTooBig="文件超过 20MB，请换一个更小的文件。";I18N.zh.mediaTooLong=d=>"视频时长 "+d+" 秒，超过 20 秒上限，请剪短后再选。";
+I18N.zh.mediaBadType="只支持照片或视频文件。";I18N.zh.mediaPhotoOk="📷 照片已加入祝福卡（已压缩，仅存本浏览器）。";
+I18N.zh.mediaVideoOk=d=>"🎬 视频已加入（"+d+" 秒，仅本机预览，分享链接不含视频）。";I18N.zh.mediaRemoved="已移除照片/视频。";
+I18N.zh.mediaVideoWall="🎬 视频祝福（视频仅保存在送祝福人的浏览器，本机刷新后不可播）";
+I18N.en.mediaLabel="Photo / video (optional: one photo, or a video ≤20s and ≤20MB)";I18N.en.mediaRemove="Remove photo/video";
+I18N.en.mediaHint="Static site, no backend: photos are compressed and kept only in this browser; videos preview locally only — share links do not include the photo/video file, and videos must be re-picked after refresh.";
+I18N.en.mediaTooBig="File is over 20MB — please pick a smaller one.";I18N.en.mediaTooLong=d=>"Video is "+d+"s, over the 20s limit — please trim it first.";
+I18N.en.mediaBadType="Only photo or video files are supported.";I18N.en.mediaPhotoOk="📷 Photo added (compressed, kept in this browser only).";
+I18N.en.mediaVideoOk=d=>"🎬 Video added ("+d+"s, local preview only; share link excludes the video).";I18N.en.mediaRemoved="Photo/video removed.";
+I18N.en.mediaVideoWall="🎬 Video wish (video stays in the sender's browser; not playable here after refresh)";
+I18N.zh.musicOff="圣诞音乐";I18N.zh.musicOn="音乐播放中";I18N.zh.musicPaused="音乐已暂停";
+I18N.en.musicOff="Christmas music";I18N.en.musicOn="Music on";I18N.en.musicPaused="Music paused";
 let lang=localStorage.getItem("xmas_lang")||"zh";
 let tpl=TEMPLATES[0];
 const $=id=>document.getElementById(id);
@@ -263,10 +292,52 @@ function renderTpls(){const box=$("tpls");box.innerHTML="";TEMPLATES.forEach(tp=
 function values(){const rawContact=$("contactInput").value.trim();
 return{to:$("toInput").value.trim(),msg:$("msgInput").value.trim(),from:$("fromInput").value.trim(),city:$("cityInput").value.trim(),friend:$("friendSwitch").checked,contactMasked:rawContact?maskContact(rawContact):(savedSender.contactMasked||"")};}
 function senderName(v){return v.from||t().anonymous;}
+// ===== 照片/视频：校验与本地预览（无后端，媒体不上传）=====
+const MEDIA_MAX_BYTES=20*1024*1024,MEDIA_MAX_VIDEO_SEC=20;
+let currentMedia=null; // {type:"image",thumb:dataURL} | {type:"video",url:ObjectURL,duration}
+const sessionVideoUrls=new Map(); // wallId -> ObjectURL，仅本会话可播
+function mediaError(kind,size,duration){
+if(kind!=="image"&&kind!=="video")return "badType";
+if(size>MEDIA_MAX_BYTES)return "tooBig";
+if(kind==="video"&&duration!=null&&duration>MEDIA_MAX_VIDEO_SEC)return "tooLong";
+return "";}
+function mediaStatus(msg,isErr){const el=$("mediaStatus");el.textContent=msg||"";el.classList.toggle("err",!!isErr);}
+function clearMedia(silent){if(currentMedia&&currentMedia.type==="video")URL.revokeObjectURL(currentMedia.url);
+currentMedia=null;$("mediaInput").value="";$("mediaRemove").style.display="none";if(!silent)mediaStatus(t().mediaRemoved);renderCard();}
+function compressPhoto(file){return new Promise((resolve,reject)=>{
+const url=URL.createObjectURL(file),img=new Image();
+img.onload=()=>{URL.revokeObjectURL(url);const max=720,scale=Math.min(1,max/Math.max(img.width,img.height));
+const c=document.createElement("canvas");c.width=Math.max(1,Math.round(img.width*scale));c.height=Math.max(1,Math.round(img.height*scale));
+c.getContext("2d").drawImage(img,0,0,c.width,c.height);
+try{resolve(c.toDataURL("image/jpeg",0.72));}catch(e){reject(e);}};
+img.onerror=reject;img.src=url;});}
+$("mediaInput").addEventListener("change",async e=>{
+const file=e.target.files&&e.target.files[0];if(!file)return;
+const kind=file.type.startsWith("image/")?"image":file.type.startsWith("video/")?"video":"";
+let err=mediaError(kind,file.size,null);
+if(err){mediaStatus(err==="tooBig"?t().mediaTooBig:t().mediaBadType,true);e.target.value="";return;}
+if(kind==="image"){try{const thumb=await compressPhoto(file);
+if(currentMedia&&currentMedia.type==="video")URL.revokeObjectURL(currentMedia.url);
+currentMedia={type:"image",thumb};$("mediaRemove").style.display="inline-block";mediaStatus(t().mediaPhotoOk);renderCard();}
+catch(_){mediaStatus(t().mediaBadType,true);e.target.value="";}return;}
+const url=URL.createObjectURL(file),probe=document.createElement("video");probe.preload="metadata";probe.src=url;
+probe.onloadedmetadata=()=>{const dur=probe.duration;
+err=mediaError("video",file.size,dur);
+if(err){URL.revokeObjectURL(url);mediaStatus(t().mediaTooLong(Math.round(dur)),true);e.target.value="";return;}
+if(currentMedia&&currentMedia.type==="video")URL.revokeObjectURL(currentMedia.url);
+currentMedia={type:"video",url,duration:dur};$("mediaRemove").style.display="inline-block";
+mediaStatus(t().mediaVideoOk(Math.round(dur)));renderCard();};
+probe.onerror=()=>{URL.revokeObjectURL(url);mediaStatus(t().mediaBadType,true);e.target.value="";};});
+$("mediaRemove").onclick=()=>clearMedia(false);
+function renderCardMedia(){const box=$("cardMedia");box.innerHTML="";
+if(!currentMedia){box.style.display="none";return;}
+box.style.display="block";
+if(currentMedia.type==="image"){const img=document.createElement("img");img.src=currentMedia.thumb;img.alt="";box.appendChild(img);}
+else{const v=document.createElement("video");v.src=currentMedia.url;v.controls=true;v.playsInline=true;v.preload="metadata";box.appendChild(v);}}
 function renderCard(){const v=values();$("card").className="card "+tpl.id;$("deco").textContent=tpl.deco;$("cardTo").textContent=v.to?t().dear+v.to:"";$("cardMsg").textContent=v.msg||(lang==="zh"?"愿你圣诞快乐，新年胜意 ✨":"Merry Christmas & Happy New Year ✨");$("cardFrom").textContent=t().fromPrefix+senderName(v)+(v.city?" · "+v.city:"");
-$("cardContact").textContent=v.contactMasked?t().contactPrefix+v.contactMasked:"";}
+$("cardContact").textContent=v.contactMasked?t().contactPrefix+v.contactMasked:"";renderCardMedia();}
 function applyLang(){document.documentElement.lang=lang==="zh"?"zh-CN":"en";document.querySelectorAll("[data-i18n]").forEach(el=>{const k=el.getAttribute("data-i18n");if(t()[k])el.textContent=t()[k];});$("toInput").placeholder=t().toPh;$("msgInput").placeholder=t().msgPh;$("fromInput").placeholder=t().fromPh;$("cityInput").placeholder=t().cityPh;$("contactInput").placeholder=t().contactPh;
-$("contactHint").textContent=savedSender.contactMasked?t().savedContact(savedSender.contactMasked):t().contactHint;$("friendSwitch").setAttribute("aria-label",t().friendSwitchLabel);$("cityFilter").setAttribute("aria-label",t().cityFilterLabel);localStorage.setItem("xmas_lang",lang);renderTpls();renderCard();renderWall();if(typeof renderCountdown==="function")renderCountdown();}
+$("contactHint").textContent=savedSender.contactMasked?t().savedContact(savedSender.contactMasked):t().contactHint;$("friendSwitch").setAttribute("aria-label",t().friendSwitchLabel);$("cityFilter").setAttribute("aria-label",t().cityFilterLabel);localStorage.setItem("xmas_lang",lang);renderTpls();renderCard();renderWall();if(typeof renderCountdown==="function")renderCountdown();if(typeof updateMusicBtn==="function")updateMusicBtn();}
 $("langBtn").onclick=()=>{lang=lang==="zh"?"en":"zh";applyLang();};
 if(savedSender.from&&!$("fromInput").value)$("fromInput").value=savedSender.from;
 ["toInput","msgInput","fromInput","cityInput","contactInput"].forEach(id=>$(id).addEventListener("input",renderCard));
@@ -275,14 +346,18 @@ $("openBtn").onclick=()=>{const c=$("card");c.classList.remove("open");void c.of
 let decoClicks=0;
 $("deco").onclick=e=>{decoClicks++;if(decoClicks>=3){decoClicks=0;toast(t().egg);burst(e.clientX,e.clientY);if(!$("msgInput").value.trim()){$("msgInput").value=SURPRISES[lang][0];renderCard();}}};
 function wrapText(ctx,text,maxW){const lines=[];text.split("\n").forEach(par=>{let line="";for(const ch of par){if(ctx.measureText(line+ch).width>maxW&&line){lines.push(line);line=ch;}else line+=ch;}lines.push(line);});return lines;}
-$("downloadBtn").onclick=()=>{
-const v=values();const msg=v.msg||(lang==="zh"?"愿你圣诞快乐，新年胜意 ✨":"Merry Christmas & Happy New Year ✨");
+$("downloadBtn").onclick=async()=>{
+const v=values();
+let photoImg=null;
+if(currentMedia&&currentMedia.type==="image"){photoImg=await new Promise(res=>{const i=new Image();i.onload=()=>res(i);i.onerror=()=>res(null);i.src=currentMedia.thumb;});}const msg=v.msg||(lang==="zh"?"愿你圣诞快乐，新年胜意 ✨":"Merry Christmas & Happy New Year ✨");
 const W=1080,H=1350,c=document.createElement("canvas");c.width=W;c.height=H;const x=c.getContext("2d");
 const g=x.createLinearGradient(0,0,W,H);g.addColorStop(0,tpl.colors[0]);g.addColorStop(.55,tpl.colors[1]);g.addColorStop(1,tpl.colors[2]);
 x.fillStyle=g;x.fillRect(0,0,W,H);x.strokeStyle="rgba(255,255,255,.35)";x.lineWidth=4;x.strokeRect(36,36,W-72,H-72);
 x.fillStyle="rgba(255,255,255,.75)";for(let i=0;i<140;i++){x.beginPath();x.arc(Math.random()*W,Math.random()*H,Math.random()*3+1,0,7);x.fill();}
 x.fillStyle=tpl.ink;x.textAlign="center";x.font="150px serif";x.fillText(tpl.deco,W/2,250);
-let y=360;if(v.to){x.font="44px sans-serif";x.fillText(t().dear+v.to,W/2,y);y+=70;}
+let y=360;
+if(photoImg){const bw=W-220,bh=300,sc=Math.max(bw/photoImg.width,bh/photoImg.height),dw=photoImg.width*sc,dh=photoImg.height*sc;
+x.save();x.beginPath();x.rect(110,y,bw,bh);x.clip();x.drawImage(photoImg,110+(bw-dw)/2,y+(bh-dh)/2,dw,dh);x.restore();y+=bh+40;}if(v.to){x.font="44px sans-serif";x.fillText(t().dear+v.to,W/2,y);y+=70;}
 x.font="bold 62px sans-serif";const lines=wrapText(x,msg,W-220).slice(0,8);
 const startY=Math.max(y+120,(H-lines.length*88)/2+60);lines.forEach((ln,i)=>x.fillText(ln,W/2,startY+i*88));
 x.font="44px sans-serif";x.fillText(t().fromPrefix+senderName(v)+(v.city?" · "+v.city:""),W/2,H-190);
@@ -301,7 +376,11 @@ else{const done=()=>toast(t().copied);if(navigator.clipboard&&navigator.clipboar
 recordAggregate("share_"+b.dataset.net);});
 const WALL_KEY="xmas_wishes_v1";
 function loadWall(){try{return JSON.parse(localStorage.getItem(WALL_KEY))||[];}catch(e){return[];}}
-function saveWall(w){localStorage.setItem(WALL_KEY,JSON.stringify(w));}
+function saveWall(w){try{localStorage.setItem(WALL_KEY,JSON.stringify(w));}
+catch(e){ // 照片缩略图占容量：超限时去掉最旧照片再存
+const slim=w.map((it,i)=>i<w.length-1&&it.mediaThumb?{...it,mediaThumb:""}:it);
+try{localStorage.setItem(WALL_KEY,JSON.stringify(slim));toast(lang==="zh"?"浏览器存储已满，旧照片已清理":"Browser storage full; old photos trimmed");}
+catch(_){toast(lang==="zh"?"存储空间不足，请删除几张旧祝福":"Storage full — delete some old wishes");}}}
 function renderWall(){
 const wall=loadWall(),grid=$("wallGrid");grid.innerHTML="";
 const cities=[...new Set(wall.map(w=>w.city).filter(Boolean))];
@@ -315,6 +394,10 @@ $("wallCount").textContent=shown.length?t().count(shown.length):"";
 shown.slice().reverse().forEach(item=>{
 const tp=TEMPLATES.find(x=>x.id===item.tpl)||TEMPLATES[0];
 const d=document.createElement("div");d.className="wish "+tp.id;
+if(item.mediaThumb){const md=document.createElement("div");md.className="media";const im=document.createElement("img");im.src=item.mediaThumb;im.alt="";im.loading="lazy";md.appendChild(im);d.appendChild(md);}
+else if(item.mediaType==="video"){const surl=sessionVideoUrls.get(item.id);
+if(surl){const md=document.createElement("div");md.className="media";const vd=document.createElement("video");vd.src=surl;vd.controls=true;vd.playsInline=true;vd.preload="metadata";md.appendChild(vd);d.appendChild(md);}
+else{const note=document.createElement("div");note.className="media-note";note.textContent=t().mediaVideoWall;d.appendChild(note);}}
 const m=document.createElement("div");m.className="m";m.textContent=tp.deco+" "+item.msg;
 const meta=document.createElement("div");meta.className="meta";
 const who=document.createElement("span");who.textContent=(item.city?"📍"+item.city+" ":"")+(item.to?t().dear+item.to+" ":"")+t().fromPrefix+(item.from||t().anonymous);
@@ -332,7 +415,10 @@ meta.append(like,del);d.append(m,meta);grid.appendChild(d);});}
 $("cityFilter").addEventListener("change",renderWall);
 $("pinBtn").onclick=e=>{
 const v=values();if(!v.msg){toast(t().needMsg);$("msgInput").focus();return;}
-const wall=loadWall();wall.push({id:Date.now(),tpl:tpl.id,to:v.to,msg:v.msg,from:v.from,contactMasked:v.contactMasked,city:v.city,friend:v.friend,likes:0,ts:new Date().toISOString()});
+const wall=loadWall();const wid=Date.now();
+wall.push({id:wid,tpl:tpl.id,to:v.to,msg:v.msg,from:v.from,contactMasked:v.contactMasked,city:v.city,friend:v.friend,likes:0,ts:new Date().toISOString(),
+mediaType:currentMedia?currentMedia.type:"",mediaThumb:currentMedia&&currentMedia.type==="image"?currentMedia.thumb:""});
+if(currentMedia&&currentMedia.type==="video")sessionVideoUrls.set(wid,currentMedia.url);
 saveSender(v.from,v.contactMasked);
 saveWall(wall);renderWall();toast(t().pinned);burst(e.clientX,e.clientY);recordAggregate("pin");
 document.querySelector(".wall").scrollIntoView({behavior:SCROLL_BEHAVIOR});};
@@ -393,6 +479,42 @@ localStorage.setItem(AD_KEY,JSON.stringify(cfg));localStorage.removeItem(AD_CLOS
 toast(lang==="zh"?"推广内容已更换":"Sponsored content updated");};
 $("adCfgReset").onclick=()=>{localStorage.removeItem(AD_KEY);localStorage.removeItem(AD_CLOSED_KEY);renderAd();toast(lang==="zh"?"已恢复默认推广":"Default promotion restored");};
 renderAd();
+// ===== 背景圣诞音乐：WebAudio 原创编配（Jingle Bells 旋律为公版，铃铛/八音盒合成音色，无录音版权）=====
+const MUSIC_KEY="xmas_music_on_v1";
+let audioCtx=null,musicTimer=null,musicOn=false,musicStep=0,nextNoteTime=0;
+// Jingle Bells 主旋律（公版），[音名频率, 拍数]，E5=659.25 等
+const N={C5:523.25,D5:587.33,E5:659.25,F5:698.46,G5:783.99,A5:880,B5:987.77,C6:1046.5,G4:392};
+const MELODY=[[N.E5,1],[N.E5,1],[N.E5,2],[N.E5,1],[N.E5,1],[N.E5,2],[N.E5,1],[N.G5,1],[N.C5,1.5],[N.D5,.5],[N.E5,4],
+[N.F5,1],[N.F5,1],[N.F5,1.5],[N.F5,.5],[N.F5,1],[N.E5,1],[N.E5,.5],[N.E5,.5],[N.E5,1],[N.D5,1],[N.D5,1],[N.E5,1],[N.D5,2],[N.G5,2],
+[N.E5,1],[N.E5,1],[N.E5,2],[N.E5,1],[N.E5,1],[N.E5,2],[N.E5,1],[N.G5,1],[N.C5,1.5],[N.D5,.5],[N.E5,4],
+[N.F5,1],[N.F5,1],[N.F5,1.5],[N.F5,.5],[N.F5,1],[N.E5,1],[N.E5,.5],[N.E5,.5],[N.G5,1],[N.G5,1],[N.F5,1],[N.D5,1],[N.C5,4],[0,2]];
+const BEAT=0.42; // 秒/拍
+function bell(freq,when){
+const t0=when,g=audioCtx.createGain();g.connect(audioCtx.destination);
+g.gain.setValueAtTime(0,t0);g.gain.linearRampToValueAtTime(0.16,t0+0.012);g.gain.exponentialRampToValueAtTime(0.0001,t0+1.6);
+[[1,1],[2,0.35],[3.01,0.12]].forEach(([mult,amp])=>{const o=audioCtx.createOscillator(),og=audioCtx.createGain();
+o.type="sine";o.frequency.value=freq*mult;og.gain.value=amp;o.connect(og);og.connect(g);o.start(t0);o.stop(t0+1.7);});}
+function scheduleMusic(){
+while(nextNoteTime<audioCtx.currentTime+0.6){
+const [freq,beats]=MELODY[musicStep%MELODY.length];
+if(freq)bell(freq,nextNoteTime);
+nextNoteTime+=beats*BEAT;musicStep++;}}
+function updateMusicBtn(){const b=$("musicBtn");if(!b)return;b.setAttribute("aria-pressed",musicOn?"true":"false");
+b.innerHTML=(musicOn?"🔔 ":"🔕 ")+"<span>"+(musicOn?t().musicOn:t().musicOff)+"</span>";}
+function startMusic(){
+if(!audioCtx)audioCtx=new (window.AudioContext||window.webkitAudioContext)();
+if(audioCtx.state==="suspended")audioCtx.resume();
+musicOn=true;musicStep=0;nextNoteTime=audioCtx.currentTime+0.08;
+scheduleMusic();musicTimer=setInterval(scheduleMusic,250);
+localStorage.setItem(MUSIC_KEY,"1");updateMusicBtn();}
+function stopMusic(){musicOn=false;clearInterval(musicTimer);musicTimer=null;
+localStorage.setItem(MUSIC_KEY,"0");updateMusicBtn();toast(t().musicPaused);}
+$("musicBtn").onclick=()=>{musicOn?stopMusic():startMusic();};
+// 浏览器禁止自动播放：记忆为开时，首次任意点击后开始
+if(localStorage.getItem(MUSIC_KEY)==="1"){
+const kick=()=>{if(!musicOn)startMusic();document.removeEventListener("pointerdown",kick);};
+document.addEventListener("pointerdown",kick);}
+updateMusicBtn();
 </script>
 </body>
 </html>
