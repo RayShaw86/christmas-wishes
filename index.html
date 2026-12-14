@@ -136,6 +136,7 @@ input[type=file]{width:100%;min-height:44px;background:rgba(255,255,255,.08);bor
 .wish .media img,.wish .media video{width:100%;max-height:200px;object-fit:cover;display:block}
 .wish .media-note{font-size:12px;opacity:.92;margin-bottom:10px}
 @media(prefers-reduced-motion:reduce){html{scroll-behavior:auto}*{animation-duration:.01ms!important;animation-iteration-count:1!important;transition-duration:.01ms!important;scroll-behavior:auto!important}}
+#karaokeBar{display:none;margin:10px auto 0;max-width:760px;text-align:center;padding:10px 14px;border-radius:14px;background:rgba(0,0,0,.28);color:#fff;font-weight:700;letter-spacing:.02em}#karaokeBar small{display:block;opacity:.85;font-weight:600;margin-bottom:4px}#karaokeLine{font-size:clamp(17px,3.4vw,24px);text-shadow:0 2px 12px rgba(255,190,60,.55)}
 </style>
 </head>
 <body>
@@ -147,6 +148,7 @@ input[type=file]{width:100%;min-height:44px;background:rgba(255,255,255,.08);bor
 <button class="btn-ghost" id="langBtn" type="button" aria-label="切换语言 / Switch language">EN / 中文</button></span>
 </header>
 <section class="hero"><h1 data-i18n="heroTitle">把一句祝福，寄给远方的人</h1><div class="hero-en">Free Christmas Cards in Seconds<small>No sign-up · Make &amp; share instantly</small></div><p data-i18n="heroSub">全球打开即用 · 无需注册 · 一分钟生成祝福卡，还能和新朋友互换祝福</p><div class="countdown" id="countdown" role="timer" aria-live="off">🎄 …</div></section>
+<div id="karaokeBar" aria-live="polite"><small>🎵 Jingle Bells · We Wish You a Merry Christmas</small><div id="karaokeLine">Jingle bells, jingle bells…</div></div>
 <div class="grid">
 <section class="panel">
 <h2 data-i18n="step1">① 选一款模板（海报 / 明信片风）</h2>
@@ -506,10 +508,11 @@ const MUSIC_KEY="xmas_music_on_v1";
 let audioCtx=null,musicTimer=null,musicStep=0,nextNoteTime=0;
 // Jingle Bells 主旋律（公版），[音名频率, 拍数]，E5=659.25 等
 const N={C5:523.25,D5:587.33,E5:659.25,F5:698.46,G5:783.99,A5:880,B5:987.77,C6:1046.5,G4:392};
-const MELODY=[[N.E5,1],[N.E5,1],[N.E5,2],[N.E5,1],[N.E5,1],[N.E5,2],[N.E5,1],[N.G5,1],[N.C5,1.5],[N.D5,.5],[N.E5,4],
-[N.F5,1],[N.F5,1],[N.F5,1.5],[N.F5,.5],[N.F5,1],[N.E5,1],[N.E5,.5],[N.E5,.5],[N.E5,1],[N.D5,1],[N.D5,1],[N.E5,1],[N.D5,2],[N.G5,2],
-[N.E5,1],[N.E5,1],[N.E5,2],[N.E5,1],[N.E5,1],[N.E5,2],[N.E5,1],[N.G5,1],[N.C5,1.5],[N.D5,.5],[N.E5,4],
-[N.F5,1],[N.F5,1],[N.F5,1.5],[N.F5,.5],[N.F5,1],[N.E5,1],[N.E5,.5],[N.E5,.5],[N.G5,1],[N.G5,1],[N.F5,1],[N.D5,1],[N.C5,4],[0,2]];
+const JINGLE=[[N.E5,1],[N.E5,1],[N.E5,2],[N.E5,1],[N.E5,1],[N.E5,2],[N.E5,1],[N.G5,1],[N.C5,1.5],[N.D5,.5],[N.E5,4],[N.F5,1],[N.F5,1],[N.F5,1.5],[N.F5,.5],[N.F5,1],[N.E5,1],[N.E5,.5],[N.E5,.5],[N.E5,1],[N.D5,1],[N.D5,1],[N.E5,1],[N.D5,2],[N.G5,2],[N.E5,1],[N.E5,1],[N.E5,2],[N.E5,1],[N.E5,1],[N.E5,2],[N.E5,1],[N.G5,1],[N.C5,1.5],[N.D5,.5],[N.E5,4],[N.F5,1],[N.F5,1],[N.F5,1.5],[N.F5,.5],[N.F5,1],[N.E5,1],[N.E5,.5],[N.E5,.5],[N.G5,1],[N.G5,1],[N.F5,1],[N.D5,1],[N.C5,4],[0,2]];
+const WISH=[[392,1],[523.25,1],[523.25,.5],[587.33,.5],[523.25,.5],[493.88,.5],[440,1],[440,1],[587.33,1],[587.33,.5],[659.25,.5],[587.33,.5],[523.25,.5],[493.88,1],[392,1],[659.25,1],[659.25,.5],[698.46,.5],[659.25,.5],[587.33,.5],[523.25,1],[440,1],[392,.5],[392,.5],[440,1],[587.33,1],[493.88,2],[0,2]];
+const SONGS=[{title:"Jingle Bells",melody:JINGLE,lines:[[0,"Jingle bells, jingle bells, jingle all the way!"],[12,"Oh, what fun it is to ride in a one-horse open sleigh!"],[25,"Jingle bells, jingle bells, jingle all the way!"],[37,"Oh, what fun it is to ride in a one-horse open sleigh!"]]},{title:"We Wish You a Merry Christmas",melody:WISH,lines:[[0,"We wish you a Merry Christmas,"],[8,"We wish you a Merry Christmas,"],[16,"We wish you a Merry Christmas"],[24,"and a Happy New Year!"]]}];
+let songIdx=0,songStartBeat=0,totalBeats=0;
+const MELODY=JINGLE;
 const BEAT=0.42; // 秒/拍
 function bell(freq,when){
 const t0=when,g=audioCtx.createGain();g.connect(audioCtx.destination);
@@ -520,9 +523,17 @@ function scheduleMusic(){
 if(!musicOn||!audioCtx||audioCtx.state==="closed")return;
 try{
 while(nextNoteTime<audioCtx.currentTime+0.6){
-const [freq,beats]=MELODY[musicStep%MELODY.length];
+const song=SONGS[songIdx];const [freq,beats]=song.melody[musicStep];
 if(freq)bell(freq,nextNoteTime);
-nextNoteTime+=beats*BEAT;musicStep++;}}catch(e){/* 无声环境调度失败不影响开关状态 */}}
+nextNoteTime+=beats*BEAT;totalBeats+=beats;musicStep++;
+if(musicStep>=song.melody.length){musicStep=0;songIdx=(songIdx+1)%SONGS.length;songStartBeat=totalBeats;}}}catch(e){/* 无声环境调度失败不影响开关状态 */}}
+function updateKaraoke(){const bar=$("karaokeBar"),line=$("karaokeLine");if(!bar||!line)return;
+bar.style.display=musicOn?"block":"none";if(!musicOn)return;if(!audioCtx){line.textContent="🎤 Jingle bells, jingle bells, jingle all the way!";return;}
+const elapsed=Math.max(0,(audioCtx.currentTime-(nextNoteTime-totalBeats*BEAT))/BEAT);
+const song=SONGS[songIdx];const pos=Math.max(0,elapsed-songStartBeat);
+let cur=song.lines[0][1];for(const [at,text] of song.lines){if(pos>=at)cur=text;}
+line.textContent="🎤 "+cur;const sm=bar.querySelector("small");if(sm)sm.textContent="🎵 "+song.title+" · English Christmas Song";}
+setInterval(()=>{try{updateKaraoke();}catch(e){}},250);
 function updateMusicBtn(){const b=$("musicBtn");if(!b)return;b.setAttribute("aria-pressed",musicOn?"true":"false");
 b.innerHTML=(musicOn?"🔔 ":"🔕 ")+"<span>"+(musicOn?t().musicOn:t().musicOff)+"</span>";}
 function musicToastFail(){try{toast(lang==="zh"?"当前浏览器无可用音频，音乐开关已打开，换个浏览器或点任意处再试":"No audio available here; music switch is on — try another browser or tap anywhere");}catch(e){}}
@@ -536,11 +547,11 @@ if(!AC)throw new Error("WebAudio unsupported");
 if(!audioCtx||audioCtx.state==="closed")audioCtx=new AC(); /* 在用户手势内创建 */
 if(audioCtx.state==="suspended")await audioCtx.resume(); /* 处理 resume Promise */
 if(!musicOn)return; /* 等待期间用户已关闭 */
-musicStep=0;nextNoteTime=audioCtx.currentTime+0.08;
+musicStep=0;songIdx=0;totalBeats=0;songStartBeat=0;nextNoteTime=audioCtx.currentTime+0.08;updateKaraoke();
 scheduleMusic();clearInterval(musicTimer);musicTimer=setInterval(scheduleMusic,250);
 }catch(e){musicToastFail();}
 updateMusicBtn();}
-function stopMusic(){musicOn=false;clearInterval(musicTimer);musicTimer=null;
+function stopMusic(){musicOn=false;try{updateKaraoke();}catch(e){}clearInterval(musicTimer);musicTimer=null;
 try{localStorage.setItem(MUSIC_KEY,"0");}catch(e){}
 updateMusicBtn();try{toast(t().musicPaused);}catch(e){}}
 $("musicBtn").addEventListener("click",()=>{try{musicOn?stopMusic():startMusic();}catch(e){musicOn=!musicOn;updateMusicBtn();}});
