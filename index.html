@@ -82,7 +82,7 @@ textarea{min-height:92px;resize:vertical}
 .card .deco{font-size:52px;line-height:1;cursor:pointer;user-select:none}
 .card .to{margin-top:16px;font-size:15px;opacity:.92}
 .card .msg{margin-top:14px;font-size:clamp(19px,4.6vw,25px);font-weight:800;line-height:1.5;flex:1;display:flex;align-items:center;justify-content:center;white-space:pre-wrap;word-break:break-word}
-.card .from{font-size:15px}.card .foot{margin-top:12px;font-size:11px;letter-spacing:.22em;opacity:.75;text-transform:uppercase}
+.card .from{font-size:15px}.card .contact-line{font-size:12.5px;opacity:.88;margin-top:5px;word-break:break-all}.field-hint{font-size:12px;color:var(--muted);margin-top:6px;line-height:1.55}.wish .contact{font-size:12px;opacity:.92;margin-top:6px;word-break:break-all}.card .foot{margin-top:12px;font-size:11px;letter-spacing:.22em;opacity:.75;text-transform:uppercase}
 .t1{background:linear-gradient(160deg,#8f1d2c,#c62f42 55%,#7c1626);color:#fff3d6}
 .t2{background:linear-gradient(160deg,#0a1f44,#17457f 60%,#0a2a55);color:#e8f3ff}
 .t3{background:linear-gradient(160deg,#5c3d05,#a8761a 55%,#6e4a08);color:#fff7dd}
@@ -139,7 +139,9 @@ footer a{display:inline-flex;align-items:center;min-height:44px;padding:0 6px}
 <h2 style="margin-top:22px" data-i18n="step2">② 写下祝福</h2>
 <label for="toInput" data-i18n="toLabel">送给谁</label><input type="text" id="toInput" maxlength="40">
 <label for="msgInput" data-i18n="msgLabel">祝福语</label><textarea id="msgInput" maxlength="180"></textarea>
-<label for="fromInput" data-i18n="fromLabel">署名（昵称即可）</label><input type="text" id="fromInput" maxlength="40">
+<label for="fromInput" data-i18n="fromLabel">署名（让收卡人知道谁送的，昵称即可）</label><input type="text" id="fromInput" maxlength="40">
+<label for="contactInput" data-i18n="contactLabel">联系方式（可选，自动脱敏展示）</label><input type="text" id="contactInput" maxlength="80" autocomplete="off">
+<div class="field-hint" id="contactHint"></div>
 <label for="cityInput" data-i18n="cityLabel">所在城市（可选，贴上城市祝福墙）</label><input type="text" id="cityInput" maxlength="40">
 <div class="switch-row"><div><b data-i18n="friendTitle">💌 愿意互送卡片加好友</b><small data-i18n="friendSub">打开后，你的祝福会带上「想交朋友」标记，别人可向你回赠卡片。默认关闭，随时可关；不公开任何联系方式。</small></div>
 <span class="switch"><input type="checkbox" id="friendSwitch" aria-label="愿意互送卡片加好友"><i></i></span></div>
@@ -163,7 +165,7 @@ footer a{display:inline-flex;align-items:center;min-height:44px;padding:0 6px}
 <section class="panel">
 <h2 data-i18n="preview">③ 预览</h2>
 <div class="stage"><div class="card t1" id="card"><div class="inner">
-<div class="deco" id="deco">🎄</div><div class="to" id="cardTo"></div><div class="msg" id="cardMsg"></div><div class="from" id="cardFrom"></div>
+<div class="deco" id="deco">🎄</div><div class="to" id="cardTo"></div><div class="msg" id="cardMsg"></div><div class="from" id="cardFrom"></div><div class="contact-line" id="cardContact"></div>
 <div class="foot">Merry Christmas · Happy New Year</div><div class="make-one">Make one for someone else 🎄</div>
 </div></div></div>
 <p class="hint" data-i18n="hint">小彩蛋：连点卡片上的图案三次，有惊喜。下载图为 1080×1350，适配 Instagram / Facebook 竖版。</p>
@@ -216,20 +218,58 @@ I18N.zh.friendSwitchLabel="愿意互送卡片加好友";I18N.zh.cityFilterLabel=
 I18N.en.friendSwitchLabel="Open to exchanging cards and making friends";I18N.en.cityFilterLabel="Filter wishes by city";
 I18N.zh.shareWa="WhatsApp 分享";I18N.zh.shareLink="Copy Link 复制链接";I18N.zh.copiedLink="链接已复制，发给朋友吧 🔗";I18N.zh.cdLabel="距圣诞节还有";I18N.zh.cdDay="就是今天，圣诞快乐！🎄";I18N.zh.cdUnits=["天","时","分","秒"];
 I18N.en.shareWa="Share on WhatsApp";I18N.en.shareLink="Copy Link";I18N.en.copiedLink="Link copied — send it to a friend 🔗";I18N.en.cdLabel="until Christmas";I18N.en.cdDay="It's today — Merry Christmas! 🎄";I18N.en.cdUnits=["d","h","m","s"];
+// 署名与脱敏联系方式（Shaw 需求：收卡人知道谁送的，可通过脱敏联系方式联系）
+I18N.zh.fromLabel="署名（让收卡人知道谁送的，昵称即可）";I18N.zh.fromPh="例如：爱你的小明（不填显示「匿名朋友」）";
+I18N.zh.contactLabel="联系方式（可选，自动脱敏展示）";I18N.zh.contactPh="邮箱 / 微信 / 手机号，如 yourname@example.com";
+I18N.zh.contactHint="填了会自动打码展示（如 ni***86@g***.com、Ray***119），收卡人可凭脱敏信息联系你；完整联系方式不会明文保存，只在本浏览器留存脱敏版。";
+I18N.zh.savedContact=c=>"已留存脱敏联系方式："+c+"（不填新内容则沿用，填新内容自动更新脱敏版）";
+I18N.zh.anonymous="匿名朋友";I18N.zh.contactPrefix="📩 ";
+I18N.zh.friendSub="打开后，你的祝福会带上「想交朋友」标记，别人可向你回赠卡片。默认关闭，随时可关；联系方式仅在你主动填写时以脱敏形式展示。";
+I18N.zh.privacy="隐私承诺：祝福、署名与脱敏联系方式只保存在你自己的浏览器里，完整联系方式不明文保存；加好友意愿默认关闭、需你主动打开；我们不收集、不出售任何个人数据，匿名聚合统计仅在你勾选同意后进行。";
+I18N.en.fromLabel="From (so they know who sent it; nickname is fine)";I18N.en.fromPh="e.g. With love, Alex (blank shows 'Anonymous friend')";
+I18N.en.contactLabel="Contact (optional, shown masked)";I18N.en.contactPh="Email / WeChat / phone, e.g. alex@example.com";
+I18N.en.contactHint="Shown masked automatically (e.g. al***x@e***.com) so the recipient can reach you; the full contact is never stored in plain text — only the masked version stays in this browser.";
+I18N.en.savedContact=c=>"Saved masked contact: "+c+" (leave blank to reuse; type a new one to update)";
+I18N.en.anonymous="Anonymous friend";I18N.en.contactPrefix="📩 ";
+I18N.en.friendSub="When on, your wish carries a 'make friends' badge and others can gift a card back. Off by default, switch off anytime; contact details appear masked only if you choose to add them.";
+I18N.en.privacy="Privacy promise: wishes, signature and masked contact stay in your own browser; full contact details are never stored in plain text. The friends switch is off by default; we never collect or sell personal data. Anonymous aggregates only with your opt-in.";
 let lang=localStorage.getItem("xmas_lang")||"zh";
 let tpl=TEMPLATES[0];
 const $=id=>document.getElementById(id);
 const t=()=>I18N[lang];
+// 联系方式脱敏：只展示/保存打码版，完整联系方式不明文落盘
+function maskContact(raw){
+let s=String(raw||"").trim();if(!s)return "";
+const pm=s.match(/^([^:：]{1,12})[:：]\s*(.+)$/);let label="";
+if(pm&&!/^https?$/i.test(pm[1])){label=pm[1].trim()+" ";s=pm[2].trim();}
+s=s.replace(/\s+/g,"");
+if(s.includes("@")){const[local,dom]=s.split("@");const dot=dom.lastIndexOf(".");
+const l=local.length>4?local.slice(0,2)+"***"+local.slice(-2):local.slice(0,1)+"***";
+const d=dot>0?dom.slice(0,1)+"***"+dom.slice(dot):dom.slice(0,1)+"***";
+return label+l+"@"+d;}
+if(/^\+?\d{7,}$/.test(s)){const digits=s.replace(/\D/g,"");return label+digits.slice(0,3)+"****"+digits.slice(-2);}
+if(s.length>6)return label+s.slice(0,3)+"***"+s.slice(-3);
+if(s.length>3)return label+s.slice(0,1)+"***"+s.slice(-1);
+return label+s.slice(0,1)+"**";}
+const SENDER_KEY="xmas_sender_v1";
+function loadSender(){try{return JSON.parse(localStorage.getItem(SENDER_KEY))||{};}catch(e){return{};}}
+let savedSender=loadSender();
+function saveSender(from,contactMasked){savedSender={from:from||"",contactMasked:contactMasked||""};localStorage.setItem(SENDER_KEY,JSON.stringify(savedSender));}
 const REDUCED_MOTION=window.matchMedia&&window.matchMedia("(prefers-reduced-motion: reduce)").matches;
 const SCROLL_BEHAVIOR=REDUCED_MOTION?"auto":"smooth";
 function toast(s){const el=$("toast");el.textContent=s;el.classList.add("show");clearTimeout(el._h);el._h=setTimeout(()=>el.classList.remove("show"),2800);}
 function burst(x,y){if(REDUCED_MOTION)return;const icons=["✨","❄️","🎁","⭐","🎄"];for(let i=0;i<16;i++){const s=document.createElement("span");s.className="burst";s.textContent=icons[i%icons.length];s.style.left=x+"px";s.style.top=y+"px";s.style.setProperty("--dx",(Math.random()*320-160)+"px");s.style.setProperty("--dy",(Math.random()*-260-40)+"px");document.body.appendChild(s);setTimeout(()=>s.remove(),1500);}}
 function renderTpls(){const box=$("tpls");box.innerHTML="";TEMPLATES.forEach(tp=>{const d=document.createElement("div");d.className="tpl "+tp.id+(tp.id===tpl.id?" sel":"");d.textContent=tp.deco+" "+tp.name[lang];d.setAttribute("role","button");d.tabIndex=0;d.setAttribute("aria-label",tp.name[lang]);d.setAttribute("aria-pressed",tp.id===tpl.id?"true":"false");const pick=()=>{tpl=tp;renderTpls();renderCard();};d.onclick=pick;d.onkeydown=e=>{if(e.key==="Enter"||e.key===" "){e.preventDefault();pick();}};box.appendChild(d);});}
-function values(){return{to:$("toInput").value.trim(),msg:$("msgInput").value.trim(),from:$("fromInput").value.trim(),city:$("cityInput").value.trim(),friend:$("friendSwitch").checked};}
-function renderCard(){const v=values();$("card").className="card "+tpl.id;$("deco").textContent=tpl.deco;$("cardTo").textContent=v.to?t().dear+v.to:"";$("cardMsg").textContent=v.msg||(lang==="zh"?"愿你圣诞快乐，新年胜意 ✨":"Merry Christmas & Happy New Year ✨");$("cardFrom").textContent=(v.from?t().fromPrefix+v.from:"")+(v.city?" · "+v.city:"");}
-function applyLang(){document.documentElement.lang=lang==="zh"?"zh-CN":"en";document.querySelectorAll("[data-i18n]").forEach(el=>{const k=el.getAttribute("data-i18n");if(t()[k])el.textContent=t()[k];});$("toInput").placeholder=t().toPh;$("msgInput").placeholder=t().msgPh;$("fromInput").placeholder=t().fromPh;$("cityInput").placeholder=t().cityPh;$("friendSwitch").setAttribute("aria-label",t().friendSwitchLabel);$("cityFilter").setAttribute("aria-label",t().cityFilterLabel);localStorage.setItem("xmas_lang",lang);renderTpls();renderCard();renderWall();if(typeof renderCountdown==="function")renderCountdown();}
+function values(){const rawContact=$("contactInput").value.trim();
+return{to:$("toInput").value.trim(),msg:$("msgInput").value.trim(),from:$("fromInput").value.trim(),city:$("cityInput").value.trim(),friend:$("friendSwitch").checked,contactMasked:rawContact?maskContact(rawContact):(savedSender.contactMasked||"")};}
+function senderName(v){return v.from||t().anonymous;}
+function renderCard(){const v=values();$("card").className="card "+tpl.id;$("deco").textContent=tpl.deco;$("cardTo").textContent=v.to?t().dear+v.to:"";$("cardMsg").textContent=v.msg||(lang==="zh"?"愿你圣诞快乐，新年胜意 ✨":"Merry Christmas & Happy New Year ✨");$("cardFrom").textContent=t().fromPrefix+senderName(v)+(v.city?" · "+v.city:"");
+$("cardContact").textContent=v.contactMasked?t().contactPrefix+v.contactMasked:"";}
+function applyLang(){document.documentElement.lang=lang==="zh"?"zh-CN":"en";document.querySelectorAll("[data-i18n]").forEach(el=>{const k=el.getAttribute("data-i18n");if(t()[k])el.textContent=t()[k];});$("toInput").placeholder=t().toPh;$("msgInput").placeholder=t().msgPh;$("fromInput").placeholder=t().fromPh;$("cityInput").placeholder=t().cityPh;$("contactInput").placeholder=t().contactPh;
+$("contactHint").textContent=savedSender.contactMasked?t().savedContact(savedSender.contactMasked):t().contactHint;$("friendSwitch").setAttribute("aria-label",t().friendSwitchLabel);$("cityFilter").setAttribute("aria-label",t().cityFilterLabel);localStorage.setItem("xmas_lang",lang);renderTpls();renderCard();renderWall();if(typeof renderCountdown==="function")renderCountdown();}
 $("langBtn").onclick=()=>{lang=lang==="zh"?"en":"zh";applyLang();};
-["toInput","msgInput","fromInput","cityInput"].forEach(id=>$(id).addEventListener("input",renderCard));
+if(savedSender.from&&!$("fromInput").value)$("fromInput").value=savedSender.from;
+["toInput","msgInput","fromInput","cityInput","contactInput"].forEach(id=>$(id).addEventListener("input",renderCard));
 $("surpriseBtn").onclick=e=>{const a=SURPRISES[lang];$("msgInput").value=a[Math.floor(Math.random()*a.length)];renderCard();burst(e.clientX,e.clientY);};
 $("openBtn").onclick=()=>{const c=$("card");c.classList.remove("open");void c.offsetWidth;c.classList.add("open");const r=c.getBoundingClientRect();burst(r.left+r.width/2,r.top+80);};
 let decoClicks=0;
@@ -245,7 +285,9 @@ x.fillStyle=tpl.ink;x.textAlign="center";x.font="150px serif";x.fillText(tpl.dec
 let y=360;if(v.to){x.font="44px sans-serif";x.fillText(t().dear+v.to,W/2,y);y+=70;}
 x.font="bold 62px sans-serif";const lines=wrapText(x,msg,W-220).slice(0,8);
 const startY=Math.max(y+120,(H-lines.length*88)/2+60);lines.forEach((ln,i)=>x.fillText(ln,W/2,startY+i*88));
-if(v.from||v.city){x.font="44px sans-serif";x.fillText((v.from?t().fromPrefix+v.from:"")+(v.city?" · "+v.city:""),W/2,H-190);}
+x.font="44px sans-serif";x.fillText(t().fromPrefix+senderName(v)+(v.city?" · "+v.city:""),W/2,H-190);
+if(v.contactMasked){x.font="36px sans-serif";x.globalAlpha=.9;x.fillText(t().contactPrefix+v.contactMasked,W/2,H-140);x.globalAlpha=1;}
+saveSender(v.from,v.contactMasked);
 x.font="30px sans-serif";x.globalAlpha=.8;x.fillText("MERRY CHRISTMAS · HAPPY NEW YEAR",W/2,H-110);x.font="bold 34px sans-serif";x.globalAlpha=.95;x.fillText("Make one for someone else 🎄",W/2,H-58);x.globalAlpha=1;
 const a=document.createElement("a");a.download="christmas-wish-card.png";a.href=c.toDataURL("image/png");a.click();
 toast(t().downloaded);recordAggregate("download");};
@@ -275,8 +317,9 @@ const tp=TEMPLATES.find(x=>x.id===item.tpl)||TEMPLATES[0];
 const d=document.createElement("div");d.className="wish "+tp.id;
 const m=document.createElement("div");m.className="m";m.textContent=tp.deco+" "+item.msg;
 const meta=document.createElement("div");meta.className="meta";
-const who=document.createElement("span");who.textContent=(item.city?"📍"+item.city+" ":"")+(item.to?t().dear+item.to+" ":"")+(item.from?t().fromPrefix+item.from:"");
+const who=document.createElement("span");who.textContent=(item.city?"📍"+item.city+" ":"")+(item.to?t().dear+item.to+" ":"")+t().fromPrefix+(item.from||t().anonymous);
 meta.appendChild(who);
+if(item.contactMasked){const ct=document.createElement("div");ct.className="contact";ct.textContent=t().contactPrefix+item.contactMasked;d.appendChild(ct);}
 if(item.friend){const bd=document.createElement("span");bd.className="badge";bd.textContent=t().friendBadge;meta.appendChild(bd);
 const gb=document.createElement("button");gb.type="button";gb.textContent=t().giftBack;
 gb.onclick=()=>{$("toInput").value=item.from||"";$("msgInput").value="";renderCard();$("msgInput").focus();toast(t().gifted);window.scrollTo({top:0,behavior:SCROLL_BEHAVIOR});};
@@ -289,7 +332,8 @@ meta.append(like,del);d.append(m,meta);grid.appendChild(d);});}
 $("cityFilter").addEventListener("change",renderWall);
 $("pinBtn").onclick=e=>{
 const v=values();if(!v.msg){toast(t().needMsg);$("msgInput").focus();return;}
-const wall=loadWall();wall.push({id:Date.now(),tpl:tpl.id,to:v.to,msg:v.msg,from:v.from,city:v.city,friend:v.friend,likes:0,ts:new Date().toISOString()});
+const wall=loadWall();wall.push({id:Date.now(),tpl:tpl.id,to:v.to,msg:v.msg,from:v.from,contactMasked:v.contactMasked,city:v.city,friend:v.friend,likes:0,ts:new Date().toISOString()});
+saveSender(v.from,v.contactMasked);
 saveWall(wall);renderWall();toast(t().pinned);burst(e.clientX,e.clientY);recordAggregate("pin");
 document.querySelector(".wall").scrollIntoView({behavior:SCROLL_BEHAVIOR});};
 $("matchBtn").onclick=e=>{
@@ -298,7 +342,7 @@ if(!$("friendSwitch").checked){box.textContent=t().matchNeed;return;}
 const pool=loadWall().filter(w=>w.friend);
 if(!pool.length){box.textContent=t().matchNone;return;}
 const pick=pool[Math.floor(Math.random()*pool.length)];
-box.innerHTML=t().matchFound(escapeHtml(pick.from||"🎄"),escapeHtml(pick.city||""),escapeHtml(pick.msg));
+box.innerHTML=t().matchFound(escapeHtml(pick.from||t().anonymous),escapeHtml(pick.city||""),escapeHtml(pick.msg))+(pick.contactMasked?"<br>"+t().contactPrefix+escapeHtml(pick.contactMasked):"");
 burst(e.clientX,e.clientY);recordAggregate("match");};
 function escapeHtml(s){return String(s).replace(/[&<>"']/g,c=>({"&":"&amp;","<":"&lt;",">":"&gt;",'"':"&quot;","'":"&#39;"}[c]));}
 function recordAggregate(action){
