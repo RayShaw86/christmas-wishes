@@ -107,6 +107,20 @@ footer a{display:inline-flex;align-items:center;min-height:44px;padding:0 6px}
 .toast.show{transform:translateX(-50%) translateY(0)}
 .burst{position:fixed;pointer-events:none;z-index:8;font-size:22px;animation:burst 1.4s ease-out forwards}
 @keyframes burst{to{transform:translate(var(--dx),var(--dy)) rotate(200deg);opacity:0}}
+
+.ad-slot{margin-top:26px;background:rgba(255,255,255,.05);border:1px dashed rgba(232,185,84,.55);border-radius:16px;padding:18px;position:relative}
+.ad-slot .ad-tag{font-size:11px;letter-spacing:.12em;color:var(--gold);font-weight:700}
+.ad-slot h2{margin:6px 0 8px;font-size:20px}
+.ad-slot p{color:var(--muted);line-height:1.65;margin:0 0 12px}
+.ad-slot .ad-links{display:flex;gap:10px;flex-wrap:wrap}
+.ad-slot .ad-links a{display:inline-flex;align-items:center;min-height:44px;padding:0 16px;border-radius:99px;background:rgba(232,185,84,.16);color:var(--gold);text-decoration:none;font-weight:700}
+.ad-close{position:absolute;top:10px;right:10px;width:44px;height:44px;border-radius:50%;border:1px solid rgba(255,255,255,.25);background:transparent;color:var(--ink);font-size:18px;cursor:pointer}
+.ad-config{margin-top:14px;color:var(--muted);font-size:13px}
+.ad-config summary{cursor:pointer;min-height:44px;display:flex;align-items:center}
+.ad-config label{margin-top:8px}
+.ad-config input{margin-bottom:4px}
+.ad-config button{min-height:44px;padding:0 16px;border-radius:99px;border:0;background:var(--gold);color:#231603;font-weight:700;cursor:pointer}
+.contact{margin-top:8px}
 @media(prefers-reduced-motion:reduce){html{scroll-behavior:auto}*{animation-duration:.01ms!important;animation-iteration-count:1!important;transition-duration:.01ms!important;scroll-behavior:auto!important}}
 </style>
 </head>
@@ -162,7 +176,26 @@ footer a{display:inline-flex;align-items:center;min-height:44px;padding:0 6px}
 <div class="wall-grid" id="wallGrid"></div>
 <p class="empty" id="wallEmpty" data-i18n="wallEmpty">祝福墙还空着，贴上第一张吧。</p>
 </section>
-<footer><span data-i18n="privacy">隐私承诺：祝福只保存在你自己的浏览器里；加好友意愿默认关闭、需你主动打开；我们不收集、不出售任何个人数据，匿名聚合统计仅在你勾选同意后进行。</span><br><a href="./privacy.html" style="color:var(--gold)">Privacy Policy · 隐私政策</a> · © 2026 Christmas &amp; New Year Wishes</footer>
+
+<!-- 广告收入板块：默认自有产品推广，可关闭、可更换。接入 AdSense 等广告代码时，将广告商代码粘贴到下方 #adNetworkSlot 内，并按广告商政策更新 privacy.html；当前未开通广告账号，不产生广告收益。 -->
+<section class="panel ad-slot" id="adSlot" aria-label="推广 / Sponsored">
+<button class="ad-close" id="adClose" type="button" aria-label="关闭推广">×</button>
+<div class="ad-tag">SPONSORED · 推广</div>
+<h2 id="adTitle"></h2>
+<p id="adText"></p>
+<div class="ad-links" id="adLinks"></div>
+<div id="adNetworkSlot"><!-- AdSense / 其他广告代码接入位（预留，未启用） --></div>
+<details class="ad-config">
+<summary>更换推广内容（站长配置）</summary>
+<label for="adCfgTitle">标题</label><input type="text" id="adCfgTitle" maxlength="80">
+<label for="adCfgText">文案</label><input type="text" id="adCfgText" maxlength="180">
+<label for="adCfgLinkText">链接文字</label><input type="text" id="adCfgLinkText" maxlength="40">
+<label for="adCfgLinkUrl">链接地址（https://）</label><input type="url" id="adCfgLinkUrl" maxlength="300">
+<button id="adCfgSave" type="button">保存更换</button>
+<button id="adCfgReset" type="button">恢复默认推广</button>
+</details>
+</section>
+<footer><span data-i18n="privacy">隐私承诺：祝福只保存在你自己的浏览器里；加好友意愿默认关闭、需你主动打开；我们不收集、不出售任何个人数据，匿名聚合统计仅在你勾选同意后进行。</span><br><a href="./privacy.html" style="color:var(--gold)">Privacy Policy · 隐私政策</a> · © 2026 Christmas &amp; New Year Wishes<div class="contact">联系站长（脱敏展示，防爬取）：邮箱 ni***86@g***.com · 微信 Ray***119<br>Contact (masked): ni***86@g***.com · WeChat Ray***119</div></footer>
 </main>
 <div class="toast" id="toast" role="status" aria-live="polite"></div>
 <script>
@@ -288,6 +321,34 @@ let diff=Math.max(0,target-now);const d=Math.floor(diff/864e5);diff-=d*864e5;con
 el.textContent="🎄 "+(lang==="zh"?t().cdLabel+" "+d+u[0]+" "+h+u[1]+" "+m+u[2]+" "+sec+u[3]:d+u[0]+" "+h+u[1]+" "+m+u[2]+" "+sec+u[3]+" "+t().cdLabel);}
 setInterval(renderCountdown,1000);
 applyLang();renderCountdown();
+// ===== 广告收入板块（可自主关闭、更换）=====
+// 默认推广自有产品；站长可在配置区更换标题/文案/链接，保存在本浏览器 localStorage。
+// 接入 AdSense 等广告网络：开通账号后把广告代码放入 #adNetworkSlot，并同步更新 privacy.html 的广告/Cookie 说明。
+const AD_DEFAULT={title:"🎁 团子出品 · 实用 AI 技能",text:"中国法律信息学习技能、Muse AI 公司运营技能、Muse 赚钱实战教程——原创整理，个人授权。也可以把这张祝福卡分享给朋友，免费制作。",links:[
+{text:"法律信息学习技能",url:"https://github.com/RayShaw86/china-legal-advisor"},
+{text:"Muse AI 公司运营",url:"https://github.com/RayShaw86/muse-ai-company-os"},
+{text:"Muse 赚钱实战",url:"https://github.com/RayShaw86/muse-money-playbook"},
+{text:"免费做祝福卡",url:"https://rayshaw86.github.io/christmas-wishes/"}]};
+const AD_KEY="xmas_ad_config_v1",AD_CLOSED_KEY="xmas_ad_closed_v1";
+function loadAd(){try{const c=JSON.parse(localStorage.getItem(AD_KEY));if(c&&c.title&&Array.isArray(c.links)&&c.links.length)return c;}catch(e){}return AD_DEFAULT;}
+function renderAd(){
+const slot=$("adSlot");if(!slot)return;
+if(localStorage.getItem(AD_CLOSED_KEY)==="1"){slot.style.display="none";return;}
+slot.style.display="block";
+const ad=loadAd();$("adTitle").textContent=ad.title;$("adText").textContent=ad.text;
+const box=$("adLinks");box.innerHTML="";
+ad.links.forEach(l=>{if(!/^https:\/\//.test(l.url))return;const a=document.createElement("a");a.href=l.url;a.target="_blank";a.rel="noopener sponsored";a.textContent=l.text;box.appendChild(a);});
+$("adCfgTitle").value=ad.title;$("adCfgText").value=ad.text;
+$("adCfgLinkText").value=ad.links[0]?ad.links[0].text:"";$("adCfgLinkUrl").value=ad.links[0]?ad.links[0].url:"";}
+$("adClose").onclick=()=>{localStorage.setItem(AD_CLOSED_KEY,"1");renderAd();toast(lang==="zh"?"推广已关闭":"Sponsored section closed");};
+$("adCfgSave").onclick=()=>{
+const url=$("adCfgLinkUrl").value.trim();
+if(url&&!/^https:\/\//.test(url)){toast(lang==="zh"?"链接须以 https:// 开头":"Link must start with https://");return;}
+const cfg={title:$("adCfgTitle").value.trim()||AD_DEFAULT.title,text:$("adCfgText").value.trim(),links:url?[{text:$("adCfgLinkText").value.trim()||"了解更多",url:url}]:AD_DEFAULT.links};
+localStorage.setItem(AD_KEY,JSON.stringify(cfg));localStorage.removeItem(AD_CLOSED_KEY);renderAd();
+toast(lang==="zh"?"推广内容已更换":"Sponsored content updated");};
+$("adCfgReset").onclick=()=>{localStorage.removeItem(AD_KEY);localStorage.removeItem(AD_CLOSED_KEY);renderAd();toast(lang==="zh"?"已恢复默认推广":"Default promotion restored");};
+renderAd();
 </script>
 </body>
 </html>
